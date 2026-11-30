@@ -1,28 +1,26 @@
 {
-  "started": "2026-11-27T04:16:43.414Z",
+  "started": "2026-11-30T01:15:25.812Z",
   "dryRun": false,
-  "warnings": [
-    "Arcs row 2: arc name longer than 40 characters; skipped"
-  ],
+  "warnings": [],
   "usage": [
     {
       "step": "select",
       "model": "claude-opus-5-5",
-      "input_tokens": 54209,
+      "input_tokens": 43794,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 1947,
+      "output_tokens": 1895,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 54209,
-          "output_tokens": 1947,
+          "input_tokens": 43794,
+          "output_tokens": 1895,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -34,27 +32,27 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 1575
+        "thinking_tokens": 1524
       }
     },
     {
       "step": "rewrite",
       "model": "claude-opus-5-5",
-      "input_tokens": 2267,
+      "input_tokens": 2514,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 1162,
+      "output_tokens": 948,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 2267,
-          "output_tokens": 1162,
+          "input_tokens": 2514,
+          "output_tokens": 948,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -66,13 +64,13 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 883
+        "thinking_tokens": 661
       }
     },
     {
       "step": "verify",
       "model": "claude-opus-5-5",
-      "input_tokens": 1404,
+      "input_tokens": 1427,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
@@ -85,7 +83,7 @@
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 1404,
+          "input_tokens": 1427,
           "output_tokens": 135,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
@@ -103,12 +101,13 @@
     }
   ],
   "sourcesFrom": "sheet",
-  "date": "2026-11-27",
-  "issue": 10,
-  "lookbackHours": 105,
+  "date": "2026-11-30",
+  "issue": 11,
+  "lookbackHours": 75,
   "focus": [],
   "arcs": {
     "active": [
+      "America's anti-establishment revolt",
       "Gen Z protests and education",
       "Youth fighting back",
       "AI and society"
@@ -118,9 +117,8 @@
   "feeds": [
     {
       "source": "AISA",
-      "ok": true,
-      "items": 10,
-      "via": "feed"
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "source": "Al Jazeera",
@@ -135,17 +133,17 @@
     {
       "source": "BBC Entertainment",
       "ok": true,
-      "items": 25
+      "items": 22
     },
     {
       "source": "BBC India",
       "ok": true,
-      "items": 26
+      "items": 27
     },
     {
       "source": "BBC World",
       "ok": true,
-      "items": 31
+      "items": 27
     },
     {
       "source": "Breaking Points",
@@ -167,7 +165,7 @@
     {
       "source": "Democracy Now",
       "ok": true,
-      "items": 37
+      "items": 34
     },
     {
       "source": "Dhruv Rathee",
@@ -235,7 +233,7 @@
     {
       "source": "Know Your Meme",
       "ok": true,
-      "items": 4
+      "items": 5
     },
     {
       "source": "Meghnerd",
@@ -252,7 +250,7 @@
     {
       "source": "Mojo Story",
       "ok": true,
-      "items": 13,
+      "items": 14,
       "via": "YouTube API"
     },
     {
@@ -344,9 +342,9 @@
     }
   ],
   "emptyFeeds": [],
-  "videosDroppedTooLong": 10,
+  "videosDroppedTooLong": 12,
   "videosLengthUnknown": 0,
-  "candidates": 391,
+  "candidates": 313,
   "focusCoverage": {},
   "budget": {
     "maxLinks": 6,
@@ -356,35 +354,43 @@
     "claudeLead": true
   },
   "feedback": {
-    "removed": 6,
+    "removed": 4,
     "moved": 0,
     "promoted": 0,
-    "added": 14,
+    "added": 10,
     "retagged": 1,
     "important": 0,
     "editorLinks": 1,
     "ownHidden": 0,
-    "read": 0,
+    "read": 1,
     "desk": 3
   },
   "extraPicks": [],
   "factCheck": [],
   "links": 6,
   "arcLinks": {
+    "America's anti-establishment revolt": 1,
     "Gen Z protests and education": 0,
     "Youth fighting back": 1,
     "AI and society": 1,
     "new": 1,
-    "none": 3
+    "none": 2
   },
   "arcReport": {
     "issues": [
-      "2026-11-16",
       "2026-11-20",
       "2026-11-23",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-11-30"
     ],
     "arcs": [
+      {
+        "arc": "America's anti-establishment revolt",
+        "status": "active",
+        "links": 1,
+        "clicks": 0,
+        "last_link": "2026-11-30"
+      },
       {
         "arc": "Gen Z protests and education",
         "status": "active",
@@ -416,27 +422,27 @@
       {
         "arc": "Youth fighting back",
         "status": "active",
-        "links": 3,
+        "links": 4,
         "clicks": 0,
-        "last_link": "2026-11-27"
+        "last_link": "2026-11-30"
       },
       {
         "arc": "AI and society",
         "status": "active",
         "links": 5,
-        "clicks": 1,
-        "last_link": "2026-11-27"
+        "clicks": 0,
+        "last_link": "2026-11-30"
       }
     ],
     "links": {
       "total": 24,
-      "withArc": 11
+      "withArc": 12
     },
     "clicks": {
-      "total": 23,
-      "onArcLinks": 1,
+      "total": 19,
+      "onArcLinks": 0,
       "onPrimers": 0,
-      "onOtherLinks": 22
+      "onOtherLinks": 19
     },
     "questions": 0
   },
@@ -449,41 +455,42 @@
     {
       "section": "lead",
       "path": "consensus",
-      "story": "CJP's Saurav Das stopped by police and airport authorities",
+      "story": "Delimitation bill heads to Parliament special session vote",
+      "source": "Dhruv Rathee",
+      "hindi": true
+    },
+    {
+      "section": "india",
+      "path": "independent",
+      "story": "CJP's Saurav Das stopped from travelling to UK",
       "source": "HW News English"
     },
     {
       "section": "india",
-      "path": "consensus",
-      "story": "Special Parliament session to push delimitation bill",
-      "source": "Peek TV"
-    },
-    {
-      "section": "india",
-      "path": "consensus",
-      "story": "Centre warns Netflix over Pakistani series release",
-      "source": "Scroll"
+      "path": "independent",
+      "story": "33 police encounters follow the same suspicious script",
+      "source": "Alt News"
     },
     {
       "section": "ai",
       "path": "independent",
-      "story": "How AI is unsettling how Indian students learn",
-      "source": "The India Forum"
+      "story": "AI's success depends on workers who resent it",
+      "source": "The Deep View"
     },
     {
       "section": "world",
       "path": "consensus",
-      "story": "Trump pushed Nvidia to reinstate Jensen Huang",
-      "source": "Zeteo"
+      "story": "Spain's Sanchez concedes as right and far right win",
+      "source": "France 24"
     },
     {
       "section": "world",
-      "path": "consensus",
-      "story": "COP31 climate summit collapses over fossil fuels",
-      "source": "Democracy Now"
+      "path": "independent",
+      "story": "Schumer's former aides now lobby for corporate America",
+      "source": "Jacobin"
     }
   ],
-  "lead": "SAURAV DAS SAYS UP POLICE STOPPED HIM AT MEERUT BORDER: 'BANANA REPUBLIC OF UP'",
-  "finished": "2026-11-27T04:17:31.219Z",
-  "estimatedCostUsd": 0.2964
+  "lead": "DHRUV RATHEE GOES AFTER THE DELIMITATION BILL. WATCH, THEN ASK QUESTIONS.",
+  "finished": "2026-11-30T01:16:17.642Z",
+  "estimatedCostUsd": 0.2505
 }

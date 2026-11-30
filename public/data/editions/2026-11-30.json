@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-30",
+  "issue": 11,
+  "publish_at": "2026-11-30T03:30:00.000Z",
+  "generated_at": "2026-11-30T01:16:15.732Z",
+  "window_hours": 75,
+  "desk": null,
+  "lead": {
+    "id": "eec7e53266",
+    "section": "lead",
+    "rank": 0,
+    "headline": "DHRUV RATHEE GOES AFTER THE DELIMITATION BILL. WATCH, THEN ASK QUESTIONS.",
+    "original_headline": "Delimitation Bill EXPOSED!",
+    "url": "https://www.youtube.com/watch?v=Hw-2j76X3qg",
+    "source": "Dhruv Rathee",
+    "kind": "video",
+    "thumbnail": "https://i.ytimg.com/vi/Hw-2j76X3qg/hqdefault.jpg",
+    "arc": "new",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "e51b4294df",
+          "section": "india",
+          "rank": 1,
+          "headline": "CJP's Saurav Das stopped from going to UK; KP Fabian says govt is 'scared'",
+          "original_headline": "CJP's Saurav Das Stopped By Modi Govt From Going To UK: KP Fabian Says Govt of India 'Scared'",
+          "url": "https://www.youtube.com/watch?v=Rm2Iy5L-wYs",
+          "source": "HW News English",
+          "kind": "video",
+          "thumbnail": "https://i.ytimg.com/vi/Rm2Iy5L-wYs/hqdefault.jpg",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "6938fa6812",
+          "section": "india",
+          "rank": 2,
+          "headline": "33 encounters, 10 deaths, one script: accused grabbed a gun, cops fired",
+          "original_headline": "33 police encounters, 10 deaths in a year, one narrative: Accused snatched guns, cops fired in self defence",
+          "url": "https://www.altnews.in/33-police-encounters-10-deaths-in-a-year-one-narrative-accused-snatched-guns-cops-fired-in-self-defence/",
+          "source": "Alt News",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "e74a81b79e",
+          "section": "ai",
+          "rank": 1,
+          "headline": "AI's success depends on the very workers who resent it",
+          "original_headline": "AI's success hinges on the workers who resent it",
+          "url": "https://www.thedeepview.com/articles/ai-s-success-hinges-on-the-workers-who-resent-it",
+          "source": "The Deep View",
+          "kind": "article",
+          "thumbnail": "https://cdn.sanity.io/images/0no9te5e/production/b6b0cb2adf784a3f94445dafd7250c078ee0c3bf-1675x939.png?rect=0,33,1675,875&w=1200&h=627&fit=crop&auto=format",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "7f7d022271",
+          "section": "world",
+          "rank": 1,
+          "headline": "Spain's Sanchez finally runs out of lives, loses to right and far right",
+          "original_headline": "Spain's Sanchez finally runs out of political lives as latest gamble fails to pay off",
+          "url": "https://www.france24.com/en/europe/20261130-spain-sanchez-finally-runs-out-of-political-lives-latest-gamble-fails-pay-off",
+          "source": "France 24",
+          "kind": "article",
+          "thumbnail": "https://s.france24.com/media/display/2bbc7bf2-ec51-11f1-a111-77d069279b82/w:1024/p:16x9/AP26331828563546.jpg"
+        },
+        {
+          "id": "525877791a",
+          "section": "world",
+          "rank": 2,
+          "headline": "Schumer's old aides now lobby for health insurers, AI giants and Wall Street",
+          "original_headline": "Chuck Schumer’s Former Aides Now Lobby for Corporate America",
+          "url": "https://jacobin.com/2026/11/chuck-schumer-staffers-lobbying-revolving-door",
+          "source": "Jacobin",
+          "kind": "article",
+          "arc": "America's anti-establishment revolt"
+        }
+      ]
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress."
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians are pushing back on three things: broken exams and schools, too few jobs, and attempts to silence them. Many groups claim to lead, from the Cockroach Janta Party and AISA to Congress's youth wings, and no one is fully in charge."
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
