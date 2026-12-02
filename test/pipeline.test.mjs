@@ -97,13 +97,18 @@ test("the editor's Inbox links fill Editor's Picks, can set the lead, and squeez
       { issue_date: "2026-12-01", url: "https://news.example.com/later", my_headline: "Not yet" },
       { url: "https://news.example.com/used", my_headline: "Already used", status: "used 2026-10-26" },
     ],
-    desk: [{ teaser: "This week's note", url: "https://docs.google.com/document/d/x/view", note: "Why this matters, in one line" }],
+    desk: [
+      { teaser: "This week's note", url: "https://docs.google.com/document/d/x/view", note: "Why this matters, in one line" },
+      { teaser: "A hidden note", status: "hide" },
+      { teaser: "A second note, a meme", url: "https://example.org/meme" },
+    ],
   };
   // At the 10-link limit, so the editor's 7 links leave Claude some room.
   const { edition } = dryRun({ inbox, patch: { maxLinks: 10 } });
   const items = allItems(edition);
   assert.equal(edition.lead.headline, "MY LEAD");
   assert.deepEqual(edition.desk, { teaser: "This week's note", url: "https://docs.google.com/document/d/x/view", note: "Why this matters, in one line" });
+  assert.deepEqual(edition.desks.map((d) => d.teaser), ["This week's note", "A second note, a meme"], "several Desk notes, a hidden one left out");
   const picks = edition.sections.find((s) => s.key === "picks");
   assert.deepEqual(picks.items.map((i) => i.headline), ["Pick A", "Pick B", "Pick C", "Pick D", "Pick E, a fifth"], "more than 4 picks are fine");
   assert.equal(picks.items[0].subscriber, true);

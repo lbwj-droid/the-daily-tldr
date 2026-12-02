@@ -16,6 +16,7 @@ import { editorFeedback } from "./lib/feedback.mjs";
 import { loadFocus, effectiveSections, focusPromptBlock, focusToneBlock } from "./lib/focus.mjs";
 import { loadSources, writeSourceHealth, saveCopy } from "./lib/sources.mjs";
 import { driveFileId, fileInFolder } from "../lib/drive.mjs";
+import { deskRowsFor, deskNote } from "../lib/desk.mjs";
 import { sheetsConfigured, ensureTabs, readRows, writeRows, clearTab, appendRows, toRow, columnOf, TABS } from "../lib/sheets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -303,7 +304,8 @@ async function main() {
     publish_at: new Date(`${settings.today}T${settings.goLive}:00${settings.utcOffset}`).toISOString(),
     generated_at: new Date().toISOString(),
     window_hours: Math.round(lookbackHours),
-    desk: manual.desk ? { teaser: manual.desk.teaser || "Notes from the news desk", url: manual.desk.url, note: manual.desk.note } : null,
+    desk: manual.desks[0] || null,
+    desks: manual.desks,
     lead: leadSource ? { ...toItem(leadSource, "lead", 0), home: leadSource.section !== "lead" ? leadSource.section : undefined } : null,
     sections: [],
   };
@@ -385,7 +387,7 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
     return (!status || status === usedMark(today)) && (!r.issue_date || r.issue_date <= today);
   };
   const keys = new Set(sections.map((s) => s.key));
-  const out = { lead: null, picks: [], bySection: {}, all: [], usedRows: [], warnings: [], desk: null, deskRow: null };
+  const out = { lead: null, picks: [], bySection: {}, all: [], usedRows: [], warnings: [], desks: [], deskRows: [] };
   let n = 0;
   for (const r of inboxRows.filter((x) => due(x) && /^https?:\/\//.test(String(x.url || "").trim()))) {
     let section = String(r.section || "").trim().toLowerCase().replace(/[^a-z]/g, "");
@@ -443,11 +445,12 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
     else if (section === "picks") out.picks.push(item);
     else (out.bySection[section] ||= []).push(item);
   }
-  const desk = deskRows.find((r) => (r.issue_date === today || (!r.issue_date && !String(r.status || "").trim())) && (String(r.teaser || "").trim() || /^https?:\/\//.test(String(r.url || "").trim())));
-  if (desk) {
-    out.desk = { teaser: String(desk.teaser || "").trim(), url: String(desk.url || "").trim() || undefined, note: String(desk.note || "").trim() || undefined };
-    out.deskRow = desk;
-  }
+  // Up to 3 Desk notes, in Sheet order, skipping rows marked hide (lib/desk.mjs).
+  out.deskRows = deskRowsFor(deskRows, today);
+  out.desks = out.deskRows.map((r) => {
+    const n = deskNote(r);
+    return { ...n, teaser: n.teaser || "Notes from the news desk" };
+  });
   return out;
 }
 
@@ -641,9 +644,9 @@ async function logPilot(rows, edition) {
 async function markUsed(manual, date) {
   const col = columnOf("Inbox", "status");
   for (const r of manual.usedRows) await writeRows(`Inbox!${col}${r._row}`, [[usedMark(date)]]);
-  if (manual.deskRow) {
-    await writeRows(`Desk!${columnOf("Desk", "issue_date")}${manual.deskRow._row}`, [[date]]);
-    await writeRows(`Desk!${columnOf("Desk", "status")}${manual.deskRow._row}`, [[usedMark(date)]]);
+  for (const r of manual.deskRows) {
+    await writeRows(`Desk!${columnOf("Desk", "issue_date")}${r._row}`, [[date]]);
+    await writeRows(`Desk!${columnOf("Desk", "status")}${r._row}`, [[usedMark(date)]]);
   }
 }
 

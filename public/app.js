@@ -322,20 +322,27 @@
       page.appendChild(el("p", { class: "preview" }, "PREVIEW: readers see this issue from " + when + " Dubai time."));
     }
 
-    var desk = (ov && ov.desk) || edition.desk;
-    if (desk && (safeUrl(desk.url) || desk.teaser)) {
+    // Notes from the news desk: up to 3, in Sheet order. The live Sheet wins when it was read (an empty list means
+    // every note was hidden); otherwise the notes the issue was built with.
+    var desks = ov && Array.isArray(ov.desks) ? ov.desks : edition.desks || (edition.desk ? [edition.desk] : []);
+    desks = desks.filter(function (d) { return d && (safeUrl(d.url) || d.teaser); });
+    if (desks.length) {
       var box = el("section", { class: "desk", "aria-label": "Notes from the news desk" });
       box.appendChild(el("h2", null, "Notes from the news desk"));
-      if (safeUrl(desk.url)) {
-        var deskUrl = siteLink(desk.url);
-        var dl = el("a", { href: deskUrl, target: deskUrl.charAt(0) === "/" ? null : "_blank", rel: "noopener" }, desk.teaser || "Read this issue's notes");
-        dl.addEventListener("click", function () { track({ section: "desk", headline: desk.teaser, url: desk.url }, edition.date); });
-        box.appendChild(dl);
-      } else {
-        box.appendChild(el("p", null, desk.teaser));
-      }
-      // The optional note column: a plain explanatory line under the teaser.
-      if (desk.note) box.appendChild(el("p", { class: "desk-note" }, desk.note));
+      desks.forEach(function (desk) {
+        var item = el("div", { class: "desk-item" });
+        if (safeUrl(desk.url)) {
+          var deskUrl = siteLink(desk.url);
+          var dl = el("a", { href: deskUrl, target: deskUrl.charAt(0) === "/" ? null : "_blank", rel: "noopener" }, desk.teaser || "Read this issue's notes");
+          dl.addEventListener("click", function () { track({ section: "desk", headline: desk.teaser, url: desk.url }, edition.date); });
+          item.appendChild(dl);
+        } else {
+          item.appendChild(el("p", null, desk.teaser));
+        }
+        // The optional note column: a plain explanatory line under the teaser.
+        if (desk.note) item.appendChild(el("p", { class: "desk-note" }, desk.note));
+        box.appendChild(item);
+      });
       page.appendChild(box);
     }
 

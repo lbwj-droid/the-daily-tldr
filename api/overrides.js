@@ -1,8 +1,9 @@
 // GET /api/overrides?date=YYYY-MM-DD
 // Returns the editor's live changes from the Google Sheet for one issue: every Today row for that date (headline,
-// status, section, rank, important, for, thumbnail, arc), pinned rows from any date, and the Desk note. The page applies them on top of
+// status, section, rank, important, for, thumbnail, arc), pinned rows from any date, and the Desk notes (up to 3, see lib/desk.mjs). The page applies them on top of
 // the published issue. Cached for about a minute at the edge.
 import { sheetsConfigured, readRows } from "../lib/sheets.mjs";
+import { deskRowsFor, deskNote } from "../lib/desk.mjs";
 
 const EMPTY = { rows: [], pinned: [], desk: null };
 const clean = (v) => String(v ?? "").trim();
@@ -43,15 +44,15 @@ export default async function handler(req, res) {
         thumbnail: clean(r.thumbnail) || undefined,
         pinned: true,
       }));
-    // The Desk note for this issue: a row dated for it, or an undated row not yet used. A link is optional; without
-    // one the teaser shows as plain text.
-    const note = desk.find((r) => (r.issue_date === date || (!clean(r.issue_date) && !clean(r.status))) && (clean(r.teaser) || /^https?:\/\//.test(clean(r.url))));
+    // The Desk notes for this issue: rows dated for it, or undated rows not yet used, minus any marked hide, in
+    // Sheet order (lib/desk.mjs). A link is optional; without one the teaser shows as plain text.
+    const desks = deskRowsFor(desk, date).map(deskNote);
     // ?debug=1 lists the dates the Today tab holds, to diagnose edits that do not show.
     const debug = req.query.debug
       ? { todayRows: today.length, datesSeen: today.reduce((m, r) => ((m[r.date || "(blank)"] = (m[r.date || "(blank)"] || 0) + 1), m), {}) }
       : undefined;
     res.setHeader("Cache-Control", req.query.debug ? "no-store" : "public, s-maxage=60, stale-while-revalidate=30");
-    return res.status(200).json({ configured: true, rows, pinned, desk: note ? { teaser: clean(note.teaser), url: clean(note.url) || undefined, note: clean(note.note) || undefined } : null, debug });
+    return res.status(200).json({ configured: true, rows, pinned, desks, desk: desks[0] || null, debug });
   } catch (err) {
     console.error(err);
     return res.status(200).json({ configured: true, error: "sheet unavailable", ...EMPTY });
