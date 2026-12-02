@@ -101,6 +101,7 @@ Full background, timeline, reader feedback and the options already offered: `doc
 2. Ask which arcs are `active` and when the fresh start is; then set `arcs.startIssue`, and Lester pastes the primer links (Arcs I and J).
 3. Primer gaps: a cross-party populist vote (US); ASER-based rural education primer; block 2 arcs have none.
 4. Pilot minutes, identity federation (no expiring key), access control: still open.
+5. **Recap rules review (agreed 2 Dec, every recap, about every 2 weeks):** the issue-building Claude only learns from Lester's Today and Desk notes for the last 4 issues (Style tab: last 30 headline rewrites). At each recap, read the block's feedback (Today notes, hides, `read`, Desk `why`, clicks, Style rewrites) and propose a short list of lasting rules for `prompts/editorial.md`, `prompts/voice.md` or the Arcs `notes`; Lester approves, then commit. CLAUDE.md is never read by the builds.
 
 **Other open items.**
 - Inbox headings fix: built 25 Nov with the Desk feedback (each build writes the Inbox and Desk heading rows).
