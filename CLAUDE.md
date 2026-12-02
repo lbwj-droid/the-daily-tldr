@@ -71,7 +71,7 @@ A Drudge-style link board that Lester (the editor, Dubai) runs for his five nibl
 - Workflow: build on a branch, run `npm test` (all tests must pass), check visually with Playwright when the page changes, then merge to `main` once Lester has approved the change. Never commit secrets.
 - Ask before anything irreversible or that changes what readers see in a way he hasn't approved.
 
-## Open items (as of 9 Nov 2026)
+## Open items (as of 2 Dec 2026)
 
 Full background, timeline, reader feedback and the options already offered: `docs/history.md`. Read it before a strategy discussion. Strategy notes (options, mechanics, pilot): Claude Doc "Daily TL;DR: hyper-curation working notes", https://claude.ai/artifact/DbjSWwtZUEcGT8JG6s437a.
 
@@ -96,6 +96,12 @@ Full background, timeline, reader feedback and the options already offered: `doc
 
 **Cloud environment.** Personal environment "the-daily-tldr" (created 9 Nov) allows pbs.org, www.pbs.org, www.downtoearth.org.in, www.brookings.edu (9 Nov), www.npr.org, www.aljazeera.com, www.compactmag.com, lens.civicus.org, populismstudies.org, en.wikipedia.org, and (added by Lester by hand, 26 Nov, after update_environment was rejected) www.reuters.com, apnews.com, scroll.in, www.ndtv.com, www.newsweek.com on top of package managers; start new sessions in it. Each new primer site needs its host added (Claude proposes it; Lester approves). YouTube pages and transcripts are not reachable: Lester pastes transcripts ("...more", then "Show transcript").
 
+**Next steps for the fresh session (2 Dec).**
+1. Answer Lester's master-links-tab question (see `docs/history.md`, Decisions still open): check it against the cap rules (Claude 6, `hardCap`, outer limit 10 to 12; his wording said "10-link limit") and the "about 2 off-arc stories" arcs prompt, then propose the tab and how the select step reads it.
+2. Ask which arcs are `active` and when the fresh start is; then set `arcs.startIssue`, and Lester pastes the primer links (Arcs I and J).
+3. Primer gaps: a cross-party populist vote (US); ASER-based rural education primer; block 2 arcs have none.
+4. Pilot minutes, identity federation (no expiring key), access control: still open.
+
 **Other open items.**
 - Inbox headings fix: built 25 Nov with the Desk feedback (each build writes the Inbox and Desk heading rows).
 - Lead videos (idea, 8 Nov, not a plan): 20-second vertical typographic videos for a suitable lead (animated HTML captured with Playwright, ffmpeg); possible ElevenLabs narration in Lester's cloned voice; he won't be on camera.
@@ -104,4 +110,5 @@ Full background, timeline, reader feedback and the options already offered: `doc
 - Later layers wait for the pilot review: ways in per reader (Bethia: garment workers, tariffs; Raph: food prices, publishing, AI and authorship; Mariana: out-of-school children, exam leaks, student mental health; Giovanni: film and TV industry, censorship, soft power), planned pairs, hold-your-own cards, "their feed, explained".
 - Drive API was being enabled on 5 Nov; confirm with `/api/media?id=1Yk6E9i3gYtCIPSZaaXNxmqV_Lm9l3GOb&debug=1` showing `"served": "yes…"`.
 - Desk: up to 3 notes per issue (2 Dec). Peek TV language unchecked. India brief (`prompts/india.md`) stays until Lester shifts it. Masthead name undecided.
-- Working mode: Lester used [[EXPLORE]] in the 5 to 9 Nov session; a mode ends with the conversation, so a new session is in rigor mode unless he says otherwise.
+- Working mode: Lester used [[EXPLORE]] in the 5 to 9 Nov session and again from 10 Nov to 2 Dec; a mode ends with the conversation, so a new session is in rigor mode unless he says otherwise.
+- The Claude Doc "hyper-curation working notes" was not updated after 9 Nov and is stale on dates and the cap; CLAUDE.md and `docs/history.md` are current.

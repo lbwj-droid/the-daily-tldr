@@ -1,4 +1,4 @@
-# The Daily TL;DR: history and open threads (24 Oct to 5 Nov 2026)
+# The Daily TL;DR: history and open threads (24 Oct to 2 Dec 2026)
 
 Written at the end of the first long build session so a new session can pick up without the chat. `CLAUDE.md` holds the current rules; this file holds how they came about and what is still undecided. Git history (`git log --oneline`) has every change.
 
@@ -21,6 +21,8 @@ Written at the end of the first long build session so a new session can pick up 
 
 - **9 Nov (later)**: 6-link cap made absolute for Claude (`hardCap`); `?r=lester` shows every reader's personal links; Lester's hides and notes on his own links now feed Claude; cloud environment "the-daily-tldr" created so primer pages can be read; PBS and Down To Earth primers reviewed; logo JPEGs for Lester's YouTube channel (videos Unlisted). Session closed at about 45% context; CLAUDE.md open items rewritten as the handoff.
 
+- **9 Nov to 2 Dec (session 3)**: block 1 ran (issues 6 to 9, 13 to 23 Nov) but no primer was ever shown. Recap report (23 Nov): 48 clicks, 7 on arc links, 41 on others, 0 on primers, 1 question, Pilot minutes blank; not readable because Lester's 15 hand-added links count as "other". Lester declared issues from 13 Nov a **beta** (25 Nov); he will name a fresh start. Arc briefs rewritten with Lester (US arc now "America's anti-establishment revolt": shared revolt plus split, young outsiders taking over a party, MAGA split as "kept vs rejected"; Youth fighting back: "raw reality", several centres, three issues education, jobs, voice). Two composite primers drafted as Google Docs and held for the fresh start. Built and merged: Today status `read`, Desk column F `why`, Desk and Today column N fed into Claude's feedback, Inbox and Desk heading rows (25 Nov); up to 3 Desk notes per issue with `hide` (2 Dec). Fri 27 Nov build failed on an expired Anthropic API key; new key, rebuilt by hand. The 42-character arc name was silently skipped (40-character limit kept; arc renamed). Lester worked in [[EXPLORE]] mode from 10 Nov.
+
 ## Reader feedback so far
 
 - 28 Oct: very positive. Most valued: the one-stop format, "everything they need to know in one place".
@@ -28,6 +30,9 @@ Written at the end of the first long build session so a new session can pick up 
 - Lester planned to discuss further curation ideas from conversations with the niblings in the week of 2 Nov (the reason for the new session).
 
 ## Decisions still open
+
+Session 3 additions (2 Dec): the fresh start date; which arcs are `active` now (block 2 arcs were on `watch`; the US and Youth arcs were being worked on); a **master links tab** in the Sheet (Lester's idea, 2 Dec, not answered: links with titles, arcs and notes to Claude; an issue date forces a link in, otherwise Claude decides; coherence within an issue over variety, so 2 or more links on one arc may run together); identity federation instead of an API key (later); Pilot minutes still blank; Clicks tab permission and the card's one-tap other-side question still unticked.
+
 
 1. **AI slot**: proposed a one-link "AI: Must Know" slot under Editor's Picks (fits the 10-link cap). Unanswered: slot or Desk note; does Claude fill it when Lester has no primer (needs 3 or 4 AI news sources, preferring stories on what AI gets wrong, work/study change and regulation over launches); primers as site pages (now possible via Drive Docs, `/p/<id>`) or Google Docs.
 2. **Access control**: the site has no login; anyone with the link sees everything, including `for=<nickname>` links, which are hidden on the page but present in `/data/editions/*.json` and `/api/overrides`. Options offered: per-reader secret keys checked against a Readers tab (recommended; revoke one key, see whose key leaked; about half a day), a shared password, Vercel password protection (paid, price unchecked), email sign-in (needs OAuth setup or a domain). Cheapest partial fix: keep `for` links out of the public data (about an hour). The real stake named: attribution of a political selection to "Uncle Lester" in Dubai. Lester has not chosen.
