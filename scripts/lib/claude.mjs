@@ -11,8 +11,9 @@ async function askJson(client, { model, effort, system, user, schema }) {
     // If a safety classifier declines the request, the API re-runs it on Anthropic's recommended fallback model.
     fallbacks: "default",
     output_config: { effort, format: { type: "json_schema", schema } },
-    system,
-    messages: [{ role: "user", content: user }],
+    // toWellFormed: a lone emoji half anywhere (feeds, Sheet notes) makes the request body invalid JSON (400).
+    system: system.toWellFormed(),
+    messages: [{ role: "user", content: user.toWellFormed() }],
   });
   const msg = await stream.finalMessage();
   if (msg.stop_reason === "refusal") throw new Error(`Claude declined: ${JSON.stringify(msg.stop_details)}`);

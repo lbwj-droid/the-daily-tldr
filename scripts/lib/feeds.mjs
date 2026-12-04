@@ -28,8 +28,11 @@ export function clean(s, max = 0) {
       return ENTITIES[e.toLowerCase()] ?? m;
     })
     .replace(/\s+/g, " ")
-    .trim();
-  if (max && out.length > max) out = out.slice(0, max - 1).trimEnd() + "…";
+    .trim()
+    // A lone half of an emoji (from a bad feed or an entity like &#xD83D;) makes the Claude request invalid JSON.
+    .toWellFormed();
+  // Cut by characters, not UTF-16 units: slicing mid-emoji left a lone surrogate and failed the 4 Dec 2026 build.
+  if (max && out.length > max) out = out.slice(0, max - 1).replace(/[\uD800-\uDBFF]$/, "").trimEnd() + "…";
   return out;
 }
 
