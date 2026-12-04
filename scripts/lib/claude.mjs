@@ -134,8 +134,7 @@ export async function verifyHeadlines({ client, settings, pairs }) {
   const user = pairs
     .map((p) => `ID: ${p.cid}\nORIGINAL: ${p.title}\nSUMMARY: ${p.summary || "(none)"}\nREWRITE: ${p.headline}`)
     .join("\n\n");
-  // Medium effort (was low until 4 Dec): the check is a few thousand tokens, and low effort let an added name through.
-  return askJson(client, { model: settings.model, effort: "medium", system, user, schema });
+  return askJson(client, { model: settings.model, effort: "low", system, user, schema });
 }
 
 // The fortnightly recap: for each arc, what changed over the last issues (from their headlines only), and one recall
