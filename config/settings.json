@@ -62,7 +62,7 @@
     "maxActive": 8,
     "maxOffArc": 2,
     "recapEvery": 4,
-    "startIssue": 6
+    "startIssue": 13
   },
   "extraMax": 0,
   "feedbackIssues": 4,
