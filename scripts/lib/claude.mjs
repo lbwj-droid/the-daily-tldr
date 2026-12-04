@@ -129,11 +129,13 @@ export async function verifyHeadlines({ client, settings, pairs }) {
   const system =
     "You are a fact-checker for a news headline board. For each item, decide whether every factual claim in the REWRITE is supported by the ORIGINAL headline or the SUMMARY. " +
     "Jokes, tone, slang and rhetorical questions are fine. Unsupported: added numbers, names, places, dates, causes, motives or events; a changed meaning; a claim stated as fact that the source only reports as an allegation. " +
+    "A person's name is supported only if that same name appears in the ORIGINAL or the SUMMARY: naming someone the source describes only by role or title (for example 'senior AISA leaders' or 'the AISA president') is an added name, even if you know who holds the role. " +
     "Set supported=false and name the problem in a few words when anything is unsupported; otherwise supported=true and problem empty.";
   const user = pairs
     .map((p) => `ID: ${p.cid}\nORIGINAL: ${p.title}\nSUMMARY: ${p.summary || "(none)"}\nREWRITE: ${p.headline}`)
     .join("\n\n");
-  return askJson(client, { model: settings.model, effort: "low", system, user, schema });
+  // Medium effort (was low until 4 Dec): the check is a few thousand tokens, and low effort let an added name through.
+  return askJson(client, { model: settings.model, effort: "medium", system, user, schema });
 }
 
 // The fortnightly recap: for each arc, what changed over the last issues (from their headlines only), and one recall
