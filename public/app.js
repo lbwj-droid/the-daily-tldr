@@ -110,6 +110,8 @@
         if (row.thumbnail !== item.thumbnail) item.sheetImage = true;
         item.thumbnail = row.thumbnail;
       }
+      // "none" removes the link's image. A blank cell keeps the image the issue was built with.
+      if (/^(none|-)$/i.test(String(row.thumbnail || "").trim())) item.thumbnail = "";
       // "read": the readers had already read or discussed it, so it leaves the page like a hide.
       if (row.status === "hide" || row.status === "read") item.hidden = true;
       var target = sectionKey(row.section);
