@@ -241,6 +241,8 @@ async function main() {
     const check = await verifyHeadlines({ client, settings, pairs });
     report.usage.push({ step: "verify", model: check.model, ...check.usage });
     report.factCheck = [];
+    // Everything the fact-check saw, so a headline it passed can be audited later (4 Dec: a name it passed could not be traced).
+    report.factCheckInputs = pairs.map((p) => ({ original: p.title, summary: p.summary || "", rewrite: p.headline, supported: check.data.results.find((r) => r.item_id === p.cid)?.supported ?? null }));
     for (const r of check.data.results) {
       if (r.supported || !rewritten[r.item_id]) continue;
       report.factCheck.push({ rejected: rewritten[r.item_id], original: toRewrite.find((p) => p.cid === r.item_id)?.title, problem: r.problem });

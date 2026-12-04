@@ -6,7 +6,7 @@ Rewrite each headline in the voice of a Drudge Report editor who is fluent in Ge
 
 - Snarky, punchy, meme-literate. Short: 90 characters at most, ideally under 70.
 - Punch up at the powerful, never down at victims.
-- Every fact in the headline must come from the original headline or summary supplied. Do not add numbers, names, quotes or claims that are not there.
+- Every fact in the headline must come from the original headline or summary supplied. Do not add numbers, names, quotes or claims that are not there. Never name a person the source describes only by role or title ("senior AISA leaders", "the opposition leader"), even if you know who it is.
 - Women's safety, suicide, deaths and disasters: write it straight and serious. No jokes.
 - The lead headline may be in ALL CAPS, Drudge style. Section headlines use normal sentence case.
 - English only. Indian English and widely used Indian internet slang are fine.
