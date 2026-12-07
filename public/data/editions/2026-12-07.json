@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-07",
+  "issue": 13,
+  "publish_at": "2026-12-07T03:30:00.000Z",
+  "generated_at": "2026-12-07T01:16:14.929Z",
+  "window_hours": 75,
+  "desk": null,
+  "desks": [],
+  "lead": {
+    "id": "9811d38b88",
+    "section": "lead",
+    "rank": 0,
+    "headline": "ANTI-DEFECTION LAW IS DEAD, AND THE DELIMITATION VOTE JUST PROVED IT",
+    "original_headline": "The anti-defection law is dead – the vote on delimitation bill proved that",
+    "url": "https://scroll.in/article/1097546/the-anti-defection-law-is-dead-the-vote-on-delimitation-bill-proved-that?utm_source=rss&utm_medium=public",
+    "source": "Scroll",
+    "kind": "article",
+    "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/216888-lwiimsxjvd-1796439002.jpg",
+    "arc": "Youth fighting back",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "484e2d80d4",
+          "section": "india",
+          "rank": 1,
+          "headline": "Centre 2, Opposition leader 1: SC sets up five-judge bench on poll panel law",
+          "original_headline": "SC constitutes five-judge bench to hear pleas against poll commissioner appointment Act",
+          "url": "https://scroll.in/latest/1097549/sc-constitutes-five-judge-bench-to-hear-pleas-against-poll-commissioner-appointment-act?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article",
+          "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/175481-hgujxvnkpi-1654620071.jpg",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "26b20e3d05",
+          "section": "india",
+          "rank": 2,
+          "headline": "Rahul Gandhi meets UPPSC aspirants, says Yogi govt left lakhs of them stranded",
+          "original_headline": "UPPSC: सरकार की गलती, लाखों युवाओं को सज़ा | Rahul Gandhi",
+          "url": "https://www.youtube.com/watch?v=8o7gJUXbH44",
+          "source": "Rahul Gandhi",
+          "tag": "INC",
+          "kind": "video",
+          "arc": "Gen Z protests and education"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "9b2b2ff795",
+          "section": "ai",
+          "rank": 1,
+          "headline": "Study: two humans out-create a human working with ChatGPT",
+          "original_headline": "AI may quickly generate ideas, but working with people leads to more creative ones",
+          "url": "https://scroll.in/article/1096732/ai-may-quickly-generate-ideas-but-working-with-people-leads-to-more-creative-ones?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article",
+          "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/216334-gflsrjjltz-1793258739.jpg",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "504d635b03",
+          "section": "world",
+          "rank": 1,
+          "headline": "Senators from both parties grill Nvidia's Huang for 3+ hours over chips in China",
+          "original_headline": "Nvidia CEO Huang Faces Bipartisan Grilling over China, Chip Policy, Corporate Power & Corruption",
+          "url": "http://www.democracynow.org/2026/12/4/nvidia_huang",
+          "source": "Democracy Now",
+          "kind": "article",
+          "thumbnail": "https://www.democracynow.org/images/story/39/84539/w320/SEG1-guest-split1.jpg",
+          "arc": "America's anti-establishment revolt"
+        }
+      ]
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress."
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer."
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
