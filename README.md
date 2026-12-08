@@ -80,9 +80,10 @@ The running storylines every link is attached to, so a new headline lands on a s
 - **Pilot tab**: each build adds a row for its issue; type your curation minutes in `minutes`.
 - **Primers**: Arcs columns I `primer` (an explainer link) and J `primer_headline`. The first issue that has it shows it as a "Start here" link at the top of the arc's section (it counts towards the link limit); after that it sits behind the arc label, under "The story so far". Clicks on primers are counted separately in `arcReport`.
 - **Hard cap** (`hardCap` in settings, from 13 Nov 2026): the link limit is absolute for Claude. If your own links fill it, Claude adds nothing, and a new primer waits for an issue with room. If you go over it on purpose, write why in that issue's Pilot tab `notes`.
-- **Restart**: `arcs.startIssue` in settings (6, from 13 Nov 2026) is where recaps and the arc report start counting.
+- **Restart**: `arcs.startIssue` in settings (14, from Fri 11 Dec 2026) is where recaps and the arc report start counting.
 - **Extra picks**: Claude may add up to 2 links beyond the 10-link limit (`extraMax` in settings) for a story readers must not miss. The preview marks them "Extra pick"; hide one in Today if you disagree.
 - **Your edits as feedback**: each build reads what you did with the last 4 issues (Today tab: hides, section and arc changes, `lead`, `important`, rows you added; your Inbox links, including ones you later hid; clicks) and gives it to Claude before it picks. Today's `note` column (column O) is for a few words on why ("sent on WhatsApp already"); Claude reads it. The run report's `feedback` counts the edits it saw.
+- At each recap, Claude drafts an update of each active arc's `so_far` from the period's links into Arcs column K `so_far_draft` (same call as the recap; readers never see it; drafts of active arcs with no links are blanked). Copy a draft into `so_far` if you agree; it shows from the next issue.
 - At each recap, `reports/last-run.json` has `arcReport`: links and clicks per arc, clicks on arc links versus other links, questions, and your logged minutes.
 
 ## Personal links for readers
@@ -147,3 +148,13 @@ node scripts/dev-server.mjs --data /tmp/dry   # preview on http://localhost:3000
 ## Cost
 
 Each issue makes three Claude Opus 5.5 calls: pick, rewrite and fact-check. At two issues a week that comes to roughly $3 to $5 a month (estimate). Every run logs its actual token usage and estimated cost in `reports/last-run.json`. GitHub Actions, Vercel Hobby and Google Sheets are free at this scale.
+
+## Issue reminders (push notifications)
+
+Readers can tap **Remind me when a new issue is out** at the foot of the page. On iPhone the button shows only in the Home Screen app (iOS 16.4 or later); Apple allows notifications nowhere else. Each phone that says yes gets one row in the Sheet's **Push** tab (`created, reader, endpoint, p256dh, auth, status, last_sent, error`).
+
+- **Sending:** Vercel Cron calls `/api/cron-push` at 07:31 Dubai on Monday and Friday. It sends only if today's issue is live, and each phone gets each issue once (`last_sent`). A build that finishes after 07:30 sends the reminders itself (workflow step "Send issue reminders").
+- **Text:** "The Daily TL;DR / Issue N is out. Tap to read." Tapping opens the reader's own link. No headline, so the lock screen shows nothing political.
+- **Stop one phone:** set its `status` to `off`. `gone` means the reader turned notifications off on the phone.
+- **Test:** `/api/cron-push?test=lester` sends the latest issue to the editor's own phones only (names in `editorReaders`).
+- **Setup:** Vercel environment variables `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (a key pair only this site uses), then redeploy. Without them the button stays hidden.

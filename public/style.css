@@ -171,3 +171,8 @@ button.arc[aria-expanded="true"]::after { content: " ▴"; }
 }
 .recap-a { font-weight: 700; color: var(--important); }
 .arc:focus-visible, .ask:focus-visible, .reveal:focus-visible { outline: 2px solid var(--lead); outline-offset: 2px; }
+
+/* Issue reminders: a quiet button in the footer, shown only where the phone can receive them. */
+.remind { margin: 0 0 10px; }
+.remind button { font: 600 14px/1.2 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.remind button:disabled { cursor: default; opacity: .7; }

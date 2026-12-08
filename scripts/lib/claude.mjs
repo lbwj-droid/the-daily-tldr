@@ -150,12 +150,13 @@ export async function writeRecap({ client, settings, arcs, links }) {
         items: {
           type: "object",
           additionalProperties: false,
-          required: ["arc", "changed", "question", "answer"],
+          required: ["arc", "changed", "question", "answer", "so_far_draft"],
           properties: {
             arc: { type: "string", enum: arcs.map((a) => a.name) },
             changed: { type: "string", description: "two or three short sentences: what moved on this storyline in these issues" },
             question: { type: "string", description: "one recall question a reader who followed the links can answer" },
             answer: { type: "string", description: "the answer, a few words" },
+            so_far_draft: { type: "string", description: "the editor's SO FAR rewritten to take in what these links add; for the editor to approve" },
           },
         },
       },
@@ -165,7 +166,11 @@ export async function writeRecap({ client, settings, arcs, links }) {
     "You write the fortnightly recap of The Daily TL;DR, a news link board for five readers aged 19 to 25 in India. The aim is that they remember a handful of big running stories. " +
     "For each story arc that has links below, write what changed in two or three short, plain sentences, then one recall question with a short answer. " +
     "Use only facts stated in the headlines and original headlines given. Add no names, numbers, dates, causes or events they do not contain; report allegations as allegations. " +
-    "The question tests the most important development, not trivia, and its answer is in the headlines. No em dashes. Skip arcs with no links.";
+    "The question tests the most important development, not trivia, and its answer is in the headlines. No em dashes. Skip arcs with no links. " +
+    "Then draft so_far_draft, an update of the editor's SO FAR for him to approve: keep his wording, framing and angle wherever the new links do not change them; " +
+    "add only what the links establish (a new development, decision, number or turn), replace any line they show is out of date, and drop nothing else. " +
+    "Weigh the period as a whole: one dramatic link does not redefine the storyline. Same facts rule as above. Keep it about as long as his SO FAR, at most 700 characters. " +
+    "If the links add nothing that belongs in a running summary, return his SO FAR unchanged.";
   const user = arcs
     .map((a) => {
       const mine = links.filter((l) => l.arc === a.name);

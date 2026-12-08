@@ -146,6 +146,9 @@ test("the 4th issue with arcs carries a recap of the arc links of the last 4 iss
   assert.match(ceasefire.changed, /Ceasefire step 1; Ceasefire step 2; Ceasefire step 3/);
   assert.ok(ceasefire.question && ceasefire.answer);
   assert.equal(report.arcReport.arcs.find((a) => a.arc === "Ceasefire talks").clicks, 1);
+  // The proposed so_far update goes to the report (and the Sheet), never into the issue readers see.
+  assert.match(report.arcReport.soFarDrafts["Ceasefire talks"], /Ceasefire step 3/);
+  assert.ok(!JSON.stringify(edition).includes("so_far_draft"));
 });
 
 test("the starting arcs fit the Arcs tab rules: 7 active, names of 40 characters or fewer, no duplicates", () => {
