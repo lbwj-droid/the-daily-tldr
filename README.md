@@ -83,6 +83,7 @@ The running storylines every link is attached to, so a new headline lands on a s
 - **Restart**: `arcs.startIssue` in settings (6, from 13 Nov 2026) is where recaps and the arc report start counting.
 - **Extra picks**: Claude may add up to 2 links beyond the 10-link limit (`extraMax` in settings) for a story readers must not miss. The preview marks them "Extra pick"; hide one in Today if you disagree.
 - **Your edits as feedback**: each build reads what you did with the last 4 issues (Today tab: hides, section and arc changes, `lead`, `important`, rows you added; your Inbox links, including ones you later hid; clicks) and gives it to Claude before it picks. Today's `note` column (column O) is for a few words on why ("sent on WhatsApp already"); Claude reads it. The run report's `feedback` counts the edits it saw.
+- At each recap, Claude drafts an update of each active arc's `so_far` from the period's links into Arcs column K `so_far_draft` (same call as the recap; readers never see it; drafts of active arcs with no links are blanked). Copy a draft into `so_far` if you agree; it shows from the next issue.
 - At each recap, `reports/last-run.json` has `arcReport`: links and clicks per arc, clicks on arc links versus other links, questions, and your logged minutes.
 
 ## Personal links for readers

@@ -114,6 +114,7 @@ export function heuristicRecap(arcs, links) {
         changed: `In the last two weeks: ${x.items.map((i) => i.original).join("; ")}.`,
         question: `What was the latest development in "${x.arc}"?`,
         answer: x.items[x.items.length - 1].original,
+        so_far_draft: [arcs.find((a) => a.name === x.arc)?.so_far, `Latest: ${x.items[x.items.length - 1].original}.`].filter(Boolean).join(" "),
       })),
   };
 }

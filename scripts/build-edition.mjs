@@ -341,6 +341,7 @@ async function main() {
   // The fortnightly recap and the per-arc report, over this issue and the ones before it in the recap period.
   // Issues before the start issue are left out of recaps and the arc report.
   const period = arcs.known.length ? (await recentEditions(edition, arcConfig.recapEvery)).filter((e) => !arcsSince || !e.issue || e.issue >= arcsSince) : [];
+  let soFarDrafts = null;
   if (arcs.active.length && recapDue(issue, arcsSince, arcConfig.recapEvery)) {
     const links = arcLinks(period).filter((l) => arcs.active.some((a) => a.name === l.arc));
     try {
@@ -353,12 +354,15 @@ async function main() {
       }
       const kept = (recap?.arcs || []).filter((r) => links.some((l) => l.arc === r.arc) && r.changed && r.question && r.answer);
       if (kept.length) edition.recap = { issues: period.map((e) => e.date).sort(), arcs: kept.map((r) => ({ arc: r.arc, changed: plain(r.changed, 400), question: plain(r.question, 200), answer: plain(r.answer, 160) })) };
+      // Proposed so_far updates go to the Sheet (Arcs so_far_draft) and the report only, never into the issue.
+      soFarDrafts = Object.fromEntries(kept.filter((r) => r.so_far_draft).map((r) => [r.arc, plain(r.so_far_draft, 700)]));
     } catch (err) {
       report.warnings.push(`Recap skipped: ${err.message}`);
     }
   }
   if (arcs.known.length) {
     report.arcReport = arcReport(arcs.known, period, clickRows, questionRows);
+    if (soFarDrafts) report.arcReport.soFarDrafts = soFarDrafts;
     if (edition.recap) report.arcReport.pilotMinutes = pilotRows.filter((r) => report.arcReport.issues.includes(r.issue_date)).map((r) => ({ issue_date: r.issue_date, minutes: r.minutes, notes: r.notes || undefined }));
   }
   const retained = await publish(edition, settings, index, arcsSince);
@@ -369,6 +373,7 @@ async function main() {
       await syncToday(todayRows, edition, retained);
       await markUsed(manual, settings.today);
       if (report.arcReport) await writeArcReport(arcs.known, report.arcReport);
+      if (soFarDrafts) await writeSoFarDrafts(arcs.active, soFarDrafts);
       if (arcsSince) await logPilot(pilotRows, edition);
     } catch (err) {
       report.warnings.push(`Google Sheet write failed: ${err.message}`);
@@ -625,6 +630,13 @@ async function seedArcs() {
   const list = seed.arcs || [];
   if (list.length) await writeRows("Arcs!A2", list.map((a) => toRow("Arcs", a)));
   return list.map((a, n) => ({ ...a, _row: n + 2 }));
+}
+
+// At a recap, writes each active arc's proposed so_far into Arcs so_far_draft, and blanks the drafts of active arcs
+// with none this time, so the column always holds the latest recap's proposals.
+async function writeSoFarDrafts(arcs, drafts) {
+  const col = columnOf("Arcs", "so_far_draft");
+  for (const a of arcs) if (a._row) await writeRows(`Arcs!${col}${a._row}`, [[drafts[a.name] || ""]]);
 }
 
 // Writes links, clicks and last_link into each arc's row of the Arcs tab.
