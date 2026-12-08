@@ -420,6 +420,58 @@
   var standalone = window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
   if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) $("install-hint").hidden = false;
 
+  // Issue reminders (api/push.js, api/cron-push.js). iPhones allow them only for a page added to the Home Screen,
+  // so the button shows there, and in other browsers that support them. Asking happens only when it is tapped.
+  function setUpReminders() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+    if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) return;
+    if (Notification.permission === "denied") return;
+    var keyToBytes = function (k) {
+      var s = atob((k + "===".slice((k.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+      return Uint8Array.from(s, function (c) { return c.charCodeAt(0); });
+    };
+    var save = function (sub) {
+      return fetch("/api/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ r: reader, subscription: sub.toJSON() }) })
+        .then(function (r) { if (!r.ok) throw new Error("not saved"); });
+    };
+    navigator.serviceWorker.register("/sw.js").then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) {
+          // Already on: refresh the stored row about once a week, in case it was lost.
+          var last = 0;
+          try { last = +localStorage.getItem("remind-saved") || 0; } catch (e) {}
+          if (Date.now() - last > 7 * 864e5) save(sub).then(function () { try { localStorage.setItem("remind-saved", String(Date.now())); } catch (e) {} }).catch(function () {});
+          return;
+        }
+        return getJson("/api/push").then(function (cfg) {
+          if (!cfg.publicKey) return;
+          var btn = $("remind-btn");
+          $("remind").hidden = false;
+          btn.addEventListener("click", function () {
+            btn.disabled = true;
+            btn.textContent = "Turning on…";
+            Notification.requestPermission()
+              .then(function (p) {
+                if (p !== "granted") throw new Error(p);
+                return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(cfg.publicKey) });
+              })
+              .then(save)
+              .then(function () {
+                try { localStorage.setItem("remind-saved", String(Date.now())); } catch (e) {}
+                btn.textContent = "Reminders on. See you Monday and Friday.";
+              })
+              .catch(function (err) {
+                if (Notification.permission === "denied") { $("remind").hidden = true; return; }
+                btn.disabled = false;
+                btn.textContent = "That didn't work. Tap to try again.";
+              });
+          });
+        });
+      });
+    }).catch(function () {});
+  }
+  if (!preview) setUpReminders();
+
   getJson("/data/index.json")
     .then(function (index) {
       tz = index.timezone || tz;

@@ -85,6 +85,17 @@ jobs:
           for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep $((i * 5)); done
           exit 1
 
+      # Issue reminders normally go out from Vercel Cron at 07:31 Dubai (api/cron-push.js). A build that finishes later
+      # sends them itself, once Vercel has redeployed. The endpoint only sends for a live issue, once per phone.
+      - name: Send issue reminders (late builds only)
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          NOW=$(TZ=Asia/Dubai date +%H%M)
+          if [ "$NOW" -lt 0731 ] || [ "$(TZ=Asia/Dubai date +%F)" != "${{ steps.check.outputs.date }}" ]; then echo "Vercel Cron sends at 07:31; nothing to do."; exit 0; fi
+          sleep 150
+          curl -sS --max-time 60 https://the-daily-tldr.vercel.app/api/cron-push; echo
+
       # Published, but something needs a look (feeds down, Sheet unreachable, a thin section): fail so GitHub emails.
       - name: Check run report for warnings
         if: steps.check.outputs.skip != 'true'

@@ -148,3 +148,13 @@ node scripts/dev-server.mjs --data /tmp/dry   # preview on http://localhost:3000
 ## Cost
 
 Each issue makes three Claude Opus 5.5 calls: pick, rewrite and fact-check. At two issues a week that comes to roughly $3 to $5 a month (estimate). Every run logs its actual token usage and estimated cost in `reports/last-run.json`. GitHub Actions, Vercel Hobby and Google Sheets are free at this scale.
+
+## Issue reminders (push notifications)
+
+Readers can tap **Remind me when a new issue is out** at the foot of the page. On iPhone the button shows only in the Home Screen app (iOS 16.4 or later); Apple allows notifications nowhere else. Each phone that says yes gets one row in the Sheet's **Push** tab (`created, reader, endpoint, p256dh, auth, status, last_sent, error`).
+
+- **Sending:** Vercel Cron calls `/api/cron-push` at 07:31 Dubai on Monday and Friday. It sends only if today's issue is live, and each phone gets each issue once (`last_sent`). A build that finishes after 07:30 sends the reminders itself (workflow step "Send issue reminders").
+- **Text:** "The Daily TL;DR / Issue N is out. Tap to read." Tapping opens the reader's own link. No headline, so the lock screen shows nothing political.
+- **Stop one phone:** set its `status` to `off`. `gone` means the reader turned notifications off on the phone.
+- **Test:** `/api/cron-push?test=lester` sends the latest issue to the editor's own phones only (names in `editorReaders`).
+- **Setup:** Vercel environment variables `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (a key pair only this site uses), then redeploy. Without them the button stays hidden.
