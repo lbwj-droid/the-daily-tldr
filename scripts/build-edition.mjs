@@ -319,6 +319,8 @@ async function main() {
       key: s.key,
       title: s.title,
       ...(s.editor ? { editor: true } : {}),
+      // The helpline shows whenever this section has a link (Health & Wellness).
+      ...(s.helpline ? { helpline: true } : {}),
       ...(s.focus ? { focus: true, day: s.day, days: s.days } : {}),
       items: list.map((p, n) => (p.pinned ? p : toItem(p, s.key, n + 1))),
     });
@@ -399,6 +401,8 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
   for (const r of inboxRows.filter((x) => due(x) && /^https?:\/\//.test(String(x.url || "").trim()))) {
     let section = String(r.section || "").trim().toLowerCase().replace(/[^a-z]/g, "");
     if (!section || section.startsWith("editor") || section === "pick") section = "picks";
+    // A section's title works as well as its key ("Health & Wellness" is health).
+    section = sections.find((s) => s.title.toLowerCase().replace(/[^a-z]/g, "") === section)?.key || section;
     if (section !== "picks" && section !== "lead" && !keys.has(section)) {
       out.warnings.push(`Inbox row ${r._row}: unknown section "${r.section}", put in ${settings.picksTitle}`);
       section = "picks";
@@ -441,6 +445,8 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
     };
     // An arc typed in the Inbox wins; "none" keeps the link out of every arc; blank lets Claude tag it.
     const typedArc = String(r.arc || "").trim();
+    // Sections that are not arcs (settings noArc, e.g. Health & Wellness) never get an arc unless the editor types one.
+    if (!typedArc && sections.find((s) => s.key === section)?.noArc) item.arc = "";
     if (typedArc) {
       item.arc = matchArc(typedArc, knownArcs);
       if (!item.arc && !/^(none|-)$/i.test(typedArc)) out.warnings.push(`Inbox row ${r._row}: arc "${typedArc}" is not in the Arcs tab; link shown without an arc`);

@@ -217,3 +217,22 @@ test("hard cap: when the editor's links fill the 6 places, Claude adds nothing a
   assert.ok(items.some((i) => i.primer), "the primer debuts in the next issue with room");
   assert.ok(items.length <= 6, `${items.length} links`);
 });
+
+test("Health & Wellness and Strange but true!: the editor's links only, no arc, helpline with health, title works as section", () => {
+  const inbox = [
+    { section: "Health & Wellness", url: "https://example.org/sleep", my_headline: "Why your sleep debt is real", title: "Sleep debt", status: "" },
+    { section: "strange", url: "https://example.org/octopus", my_headline: "An octopus that opens jars", title: "Octopus", status: "" },
+  ];
+  const { edition, report } = dryRun({ inbox: { inbox, arcs: ARCS } });
+  const sec = (k) => edition.sections.find((s) => s.key === k);
+  assert.deepEqual(sec("health").items.map((i) => i.url), ["https://example.org/sleep"]);
+  assert.equal(sec("health").title, "Health & Wellness");
+  assert.equal(sec("health").helpline, true);
+  assert.deepEqual(sec("strange").items.map((i) => i.url), ["https://example.org/octopus"]);
+  assert.equal(sec("strange").helpline, undefined);
+  for (const i of [...sec("health").items, ...sec("strange").items]) assert.equal(i.arc, undefined, "no arc label");
+  assert.equal(report.budget.editorLinks, 2, "they count towards the 6-link limit");
+  assert.ok(!report.warnings.some((w) => /unknown section/.test(w)));
+  const order = edition.sections.map((s) => s.key);
+  assert.ok(order.indexOf("world") < order.indexOf("health") && order.indexOf("health") < order.indexOf("strange"));
+});

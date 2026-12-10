@@ -26,6 +26,23 @@
       "title": "World",
       "max": 2,
       "covers": "major geopolitics: wars, diplomacy, elections and shifts of power between and within major states, including the US populist movements and youth unemployment in the US, China, France and the UK. Leave out Israel, Gaza, the West Bank, Lebanon, Iran and the Strait of Hormuz: the editor covers those by hand"
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "max": 0,
+      "manualOnly": true,
+      "noArc": true,
+      "helpline": true,
+      "covers": "the editor's own links only (Inbox section health); Claude picks none for now"
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "max": 0,
+      "manualOnly": true,
+      "noArc": true,
+      "covers": "the editor's own links only (Inbox section strange); Claude picks none for now"
     }
   ],
   "independentPathMax": 4,
