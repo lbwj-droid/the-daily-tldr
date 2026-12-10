@@ -52,7 +52,7 @@ A Drudge-style link board that Lester (the editor, Dubai) runs for his five nibl
 ## Secrets and settings
 
 - GitHub Actions secrets: `ANTHROPIC_API_KEY`, `SHEET_ID`, `GOOGLE_SA_KEY`, `YOUTUBE_API_KEY`.
-- Vercel environment variables: `SHEET_ID`, `GOOGLE_SA_KEY`, `GH_DISPATCH_TOKEN` (fine-grained GitHub token, Actions read/write on this repo only). Vercel needs a redeploy to pick up a new variable.
+- Vercel environment variables: `SHEET_ID`, `GOOGLE_SA_KEY`, `GH_DISPATCH_TOKEN` (fine-grained GitHub token, Actions read/write on this repo only), `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (issue reminders, set 10 Dec through the Vercel connector, which has team access since 8 Dec; project id `prj_awW5dL1csNCXfrKNvVfD9dZDfJIV`, team `team_1CO0Rd2y319D99NFeXbhXU25`). Replacing the key pair turns off every phone's reminders. Vercel needs a redeploy to pick up a new variable.
 - Google Cloud project `the-daily-tldr`: Sheets API (service account `tldr-bot`) and YouTube Data API v3 key.
 
 ## Diagnosing problems (lessons already learned)
