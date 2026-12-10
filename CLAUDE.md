@@ -42,6 +42,7 @@ A Drudge-style link board that Lester (the editor, Dubai) runs for his five nibl
 - At most **3 Hindi items** per issue: Dhruv Rathee and Ravish Kumar are tagged Hindi, plus any Hindi-script title. Lester's own links are exempt.
 - YouTube videos over 30 minutes are dropped; prefer 20 minutes or less.
 - "CJP" always means the **Cockroach Janta Party** (spokespersons Abhijeet Dipke, Saurav Das, Ashutosh Ranka), never Citizens for Justice and Peace.
+- **Health & Wellness** (`health`) and **Strange but true!** (`strange`), from 11 Dec 2026: Lester's own links only (`max` 0, `manualOnly`), shown after World, Strange but true! last; a section appears only when it has a link. Inbox or Today `section` accepts the key or the title. Never get an arc unless Lester types one (`noArc`); count towards the 6. Any Health & Wellness link turns on the Tele-MANAS helpline line. Lester explains choices in Today notes so Claude learns; he may later ask Claude to curate (then set `max`, add a brief; Strange but true! will need a sourcing rule, since odd stories are where hoaxes live).
 - Sports, Tech & Money and Internet & Style sections are off for 6 months from Oct 2026; Culture & Entertainment is off from 27 Oct 2026 until Lester turns it back on. He covers them by hand through the Inbox.
 - Israel & Hormuz Watch focus is built but stays **off**; Lester covers it by hand.
 - Paywalled newsletter links: Lester uses gift/share links; `subscriber=yes` shows a [subscriber] tag.

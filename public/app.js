@@ -400,7 +400,9 @@
 
     var all = [edition.lead].concat.apply([], edition.sections.map(function (s) { return s.items; })).filter(visible);
     markSeen(all, edition.date);
-    $("helpline").hidden = !all.some(function (i) { return i.helpline; });
+    // The helpline shows for a suicide-related pick, or whenever a helpline section (Health & Wellness) has a link.
+    var helplineSection = edition.sections.some(function (s) { return s.helpline && s.items.some(visible); });
+    $("helpline").hidden = !helplineSection && !all.some(function (i) { return i.helpline; });
     $("helpline").textContent = index.helpline || "";
     $("footnote").textContent = index.footerNote || "";
     document.title = (index.siteName || "The Daily TL;DR") + (edition.issue ? " · Issue " + edition.issue : "");
