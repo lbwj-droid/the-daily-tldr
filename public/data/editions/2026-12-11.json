@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-11",
+  "issue": 14,
+  "publish_at": "2026-12-11T03:30:00.000Z",
+  "generated_at": "2026-12-11T01:16:08.080Z",
+  "window_hours": 102,
+  "desk": null,
+  "desks": [],
+  "lead": {
+    "id": "ee16ae9cf9",
+    "section": "lead",
+    "rank": 0,
+    "headline": "DELIMITATION PROTEST: NEHA BORA, ANJALI BHARADWAJ AMONG 50 DETAINED",
+    "original_headline": "Delimitation protest: Student leader Neha Bora, activist Anjali Bharadwaj among 50 persons detained",
+    "url": "https://scroll.in/latest/1097679/delimitation-protest-student-leader-neha-bora-activist-anjali-bharadwaj-among-50-persons-detained?utm_source=rss&utm_medium=public",
+    "source": "Scroll",
+    "kind": "article",
+    "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/216985-sqfhgnzzmv-1796905915.jpeg",
+    "arc": "Youth fighting back",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "f938f62136",
+          "section": "india",
+          "rank": 0,
+          "headline": "India's young people and the fight over the vote",
+          "original_headline": "India's young people and the fight over the vote",
+          "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+          "source": "docs.google.com",
+          "kind": "article",
+          "pinned": true,
+          "primer": true,
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "4b4e4024bd",
+          "section": "india",
+          "rank": 2,
+          "headline": "18-year old Ranchi student digitizes electoral rolls… next step, empower citizens to monitor data safely and transparently",
+          "original_headline": "18-Year-Old Sarthak Sidhant Digitises India's Electoral Rolls, Makes 443 Crore Rows Open Data",
+          "url": "https://www.youtube.com/watch?v=-AtmPuTFUQc",
+          "source": "The Indian Express",
+          "kind": "video",
+          "manual": true,
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "e4701438dd",
+          "section": "india",
+          "rank": 3,
+          "headline": "Could This Be the End of Modi?",
+          "original_headline": "Could This Be the End of Modi?",
+          "url": "https://jacobin.com/2026/12/could-this-be-the-end-of-modi",
+          "source": "Jacobin",
+          "kind": "article",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "5a67349339",
+          "section": "india",
+          "rank": 4,
+          "headline": "HC quashes Noida journalist's detention, bills UP Rs 10 lakh",
+          "original_headline": "Noida workers’ protest: Journalist’s detention quashed, HC tells UP not to let DM pass NSA orders",
+          "url": "https://scroll.in/latest/1097681/noida-workers-protest-journalists-detention-quashed-hc-tells-up-not-to-let-dm-pass-nsa-orders?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article",
+          "arc": "Youth fighting back"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "150b90abb8",
+          "section": "ai",
+          "rank": 1,
+          "headline": "AI taking entry-level jobs could ripple through the whole economy",
+          "original_headline": "AI's entry-level job losses have a domino effect",
+          "url": "https://www.thedeepview.com/articles/ai-s-entry-level-job-losses-have-a-domino-effect",
+          "source": "The Deep View",
+          "kind": "article",
+          "thumbnail": "https://cdn.sanity.io/images/0no9te5e/production/df0d5a9391fa1e478f56a2736f13eaff36a8dc9a-1774x887.png?rect=42,0,1690,887&w=1200&h=630&fm=jpg&fit=max",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": []
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "helpline": true,
+      "items": []
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "items": []
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress."
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer.",
+      "primer": {
+        "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+        "headline": "India's young people and the fight over the vote",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
