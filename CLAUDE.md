@@ -75,6 +75,7 @@ A Drudge-style link board that Lester (the editor, Dubai) runs for his five nibl
 - Not a developer: give click-by-click steps for GitHub, Vercel and Google Cloud, and say when menu names are from memory.
 - Workflow: build on a branch, run `npm test` (all tests must pass), check visually with Playwright when the page changes, then merge to `main` once Lester has approved the change. Never commit secrets.
 - Ask before anything irreversible or that changes what readers see in a way he hasn't approved.
+- **Where decisions live (Lester, 12 Dec).** Decisions go in CLAUDE.md (the why in `docs/history.md`), never only in Claude Code project memory or any other session memory; that memory is for working notes (what was checked, what is in progress). A session that makes or learns a decision proposes the CLAUDE.md change on a branch and merges when Lester says "merge". At the start, if project memory holds a rule or decision CLAUDE.md lacks, say so and propose moving it. At the end, state in one line whether a decision was made and where it was recorded. Work continues in the Claude Code Project "The Daily TL;DR" (from 12 Dec), environment "the-daily-tldr".
 
 ## Open items (as of 2 Dec 2026)
 
