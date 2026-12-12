@@ -147,6 +147,12 @@ async function main() {
   const failed = health.filter((h) => !h.ok).length;
   report.emptyFeeds = health.filter((h) => h.ok && h.items === 0).map((h) => h.source);
   if (failed / sources.length > 0.3) report.warnings.push(`${failed} of ${sources.length} feeds failed`);
+  // Every failing source is named in the notes (no email, the run still passes), so a source that breaks quietly
+  // shows up in each issue check instead of only when over 30% fail. Switch it off in the Sources tab to silence it.
+  const failing = health.filter((h) => !h.ok);
+  if (failing.length) report.notes = [...(report.notes || []), `Sources failing this run: ${failing.map((h) => `${h.source} (${h.error})`).join("; ")}`];
+  const recovered = health.filter((h) => h.ok && h.retried).map((h) => h.source);
+  if (recovered.length) report.notes = [...(report.notes || []), `Worked on a second try: ${recovered.join(", ")}`];
 
   // 3. Keep recent, unique, linkable candidates that the editor has not already placed.
   const cutoff = dryRun ? 0 : Date.now() - lookbackHours * 3600e3;

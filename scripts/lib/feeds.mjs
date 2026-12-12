@@ -142,22 +142,38 @@ async function pool(items, limit, fn) {
 }
 
 // Fetches every source. Returns the items plus a per-source health report; a failing feed never stops the run.
-export async function fetchAll(sources, { ytCache, readFixture, siteSeen = {}, youtubeKey } = {}) {
+// A dropped connection or a timeout ("fetch failed") is often momentary, so it is worth one more try; an HTTP
+// answer such as 403 or 404 is the site refusing and will not change in a few seconds.
+export const isTransient = (err) => !/^HTTP \d/.test(String(err?.message || err));
+
+export async function fetchAll(sources, { ytCache, readFixture, siteSeen = {}, youtubeKey, retryDelayMs = 5000 } = {}) {
   const health = [];
   const lists = await pool(sources, 8, async (source) => {
+    let res = await fetchOne(source);
+    // One retry, a few seconds later (AISA's site dropped the connection on 30 Nov and 7 Dec 2026, fine in between).
+    if (!readFixture && !res.h.ok && isTransient(res.h.error)) {
+      await new Promise((r) => setTimeout(r, retryDelayMs));
+      res = await fetchOne(source);
+      res.h.retried = true;
+    }
+    health.push(res.h);
+    return res.items;
+  });
+  return { items: lists.flat(), health };
+
+  // One attempt at a source: {items, h} where h is its health line.
+  async function fetchOne(source) {
     let apiError = "";
     try {
       if (source.kind === "site") {
         const items = await fetchSite(source, siteSeen, readFixture);
-        health.push({ source: source.name, ok: true, items: items.length, via: items.via });
-        return items;
+        return { items: items, h: { source: source.name, ok: true, items: items.length, via: items.via } };
       }
       // YouTube: the official Data API first (reliable, and it gives video length); the public feed as a fallback.
       if (source.kind === "youtube" && youtubeKey && !readFixture) {
         try {
           const items = await fetchYoutubeApi(source, ytCache, youtubeKey);
-          health.push({ source: source.name, ok: true, items: items.length, via: "YouTube API" });
-          return items;
+          return { items: items, h: { source: source.name, ok: true, items: items.length, via: "YouTube API" } };
         } catch (err) {
           apiError = String(err.message || err);
         }
@@ -169,14 +185,11 @@ export async function fetchAll(sources, { ytCache, readFixture, siteSeen = {}, y
         xml = await get(url);
       }
       const items = parseFeed(xml, source);
-      health.push({ source: source.name, ok: true, items: items.length, ...(apiError ? { via: `feed (API failed: ${apiError})` } : {}) });
-      return items;
+      return { items: items, h: { source: source.name, ok: true, items: items.length, ...(apiError ? { via: `feed (API failed: ${apiError})` } : {}) } };
     } catch (err) {
-      health.push({ source: source.name, ok: false, error: String(err.message || err) + (apiError ? `; API: ${apiError}` : "") });
-      return [];
+      return { items: [], h: { source: source.name, ok: false, error: String(err.message || err) + (apiError ? `; API: ${apiError}` : "") } };
     }
-  });
-  return { items: lists.flat(), health };
+  }
 }
 
 export async function fetchOgImage(url) {
