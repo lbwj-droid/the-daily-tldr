@@ -104,3 +104,18 @@ test("/p/<id> shows a Doc from a folder inside the uploads folder; other Docs op
     for (const k of ["SHEET_ID", "GOOGLE_SA_KEY", "SHEETS_TEST_TOKEN"]) delete process.env[k];
   }
 });
+
+test("a Doc whose first heading repeats its title shows the title once (Fri 11 Dec 2026)", async () => {
+  const { dropRepeatedTitle, docPage } = await import("../lib/drive.mjs");
+  const title = "Start here: India's young people and the fight over the vote";
+  const body = "<p></p><h1>Start here: India&#39;s young people and the fight over the vote</h1><p><em>An 8-minute primer.</em></p>";
+  assert.equal(dropRepeatedTitle(title, body), "<p><em>An 8-minute primer.</em></p>");
+  const page = docPage(title, body);
+  assert.equal(page.split("young people and the fight over the vote").length - 1, 2, "once in <title>, once on the page");
+  // A different first heading stays.
+  const other = "<h1>In one line</h1><p>Text</p>";
+  assert.equal(dropRepeatedTitle(title, other), other);
+  // A heading further down that happens to match stays too.
+  const later = "<p>Intro</p><h2>Start here: India's young people and the fight over the vote</h2>";
+  assert.equal(dropRepeatedTitle(title, later), later);
+});
