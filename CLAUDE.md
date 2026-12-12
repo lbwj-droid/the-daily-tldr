@@ -58,7 +58,7 @@ A Drudge-style link board that Lester (the editor, Dubai) runs for his five nibl
 ## Diagnosing problems (lessons already learned)
 
 - **Did the issue publish?** `git log origin/main` shows an "Issue YYYY-MM-DD" commit; `reports/last-run.json` has feeds, picks, fact-check rejections, budget and cost.
-- **Feeds**: Actions → Check sources (free, no Claude, publishes nothing) prints a table of every source.
+- **Feeds**: Actions → Check sources (free, no Claude, publishes nothing) prints a table of every source. Each run report's `notes` names every failing source (from 12 Dec; the run still passes and no email is sent; only over 30% failing is a warning). A dropped connection ("fetch failed", a timeout) gets one retry after 5 seconds and is noted "Worked on a second try"; an HTTP refusal (403, 404) is not retried. **The Guardian World** failed with HTTP 403 in every run from 27 Nov; Lester switched it off in the Sources tab on 12 Dec and will add a new World detect source. **AISA** dropped the connection on 30 Nov and 7 Dec and worked in between; kept on (the retry should cover it).
 - **Sheet edits not showing**: open `/api/overrides?date=YYYY-MM-DD&debug=1`. `datesSeen` all "(blank)" meant the `date` heading in row 1 of Today had been deleted (26 Oct); blank headings now fall back to the standard column, and every build rewrites the Today heading row.
 - **GitHub "Re-run jobs" replays the original run's old code.** For a fresh build use "Run workflow".
 - **Two builds on one day replace stories**, orphaning Lester's edits on dropped links.
