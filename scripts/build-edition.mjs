@@ -8,7 +8,7 @@
 import { readFile, writeFile, readdir, unlink, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchAll, fetchOgImage, fetchYoutubeMeta, fetchVideoSeconds, fetchPageMeta, isHindi, shortId, pruneSiteSeen } from "./lib/feeds.mjs";
+import { fetchAll, fetchOgImage, fetchYoutubeMeta, fetchVideoSeconds, fetchPageMeta, isHindi, shortId, pruneSiteSeen, linkKey, publishedLinks } from "./lib/feeds.mjs";
 import { makeClient, selectStories, rewriteHeadlines, verifyHeadlines, writeRecap } from "./lib/claude.mjs";
 import { parseArcs, matchArc, recapDue, arcLinks, arcReport, heuristicRecap, arcsPromptBlock, NEW_ARC } from "./lib/arcs.mjs";
 import { validatePicks } from "./lib/picks.mjs";
@@ -160,11 +160,15 @@ async function main() {
   const isFocusMatch = (i) => focus.active.some((f) => f.matches(i));
   const paywalled = (url) => settings.paywalledDomains.some((d) => new URL(url).hostname.replace(/^www\./, "").endsWith(d));
   const manualUrls = new Set(manual.all.map((m) => m.url));
+  // Links the readers already had in the kept issues (archiveIssues, 8) are never picked again.
+  const shownBefore = publishedLinks(await previousEditions(settings.today, settings.archiveIssues || 8));
+  const repeats = items.filter((i) => i.url && shownBefore.has(linkKey(i.url)));
+  if (repeats.length) report.notes = [...(report.notes || []), `Skipped ${new Set(repeats.map((i) => linkKey(i.url))).size} links already shown in earlier issues`];
   const seenUrl = new Set();
   const seenTitle = new Set();
   const perSource = {};
   let candidates = items
-    .filter((i) => i.title && /^https?:\/\//.test(i.url) && !i.isShort && i.published && !manualUrls.has(i.url))
+    .filter((i) => i.title && /^https?:\/\//.test(i.url) && !i.isShort && i.published && !manualUrls.has(i.url) && !shownBefore.has(linkKey(i.url)))
     .filter((i) => Date.parse(i.published) >= cutoff || (Date.parse(i.published) >= focusCutoff && isFocusMatch(i)))
     .sort((a, b) => b.published.localeCompare(a.published))
     .filter((i) => {

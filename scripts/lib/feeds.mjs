@@ -389,3 +389,32 @@ async function fetchYoutubeApi(source, cache, key) {
   const videos = ids.length ? await ytJson(`videos?part=contentDetails,snippet&id=${ids.join(",")}`, key) : { items: [] };
   return youtubeItemsFromApi(playlist, videos, source);
 }
+
+// A link's identity across issues: tracking parameters (utm_*, at_*, si, cplk), the #fragment, "www." and a
+// trailing slash are ignored, so the same article counts once however a feed tags it.
+export function linkKey(url) {
+  try {
+    const u = new URL(url);
+    for (const k of [...u.searchParams.keys()]) if (/^(utm_|at_)/i.test(k) || /^(si|cplk|fbclid|gclid|mibextid)$/i.test(k)) u.searchParams.delete(k);
+    u.hash = "";
+    const query = u.searchParams.toString();
+    return `${u.hostname.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}${query ? `?${query}` : ""}`.toLowerCase();
+  } catch {
+    return String(url || "").trim().toLowerCase();
+  }
+}
+
+// Every link already shown in the given issues (lead, sections, pins, desk), as linkKey values. A story the
+// readers have seen must not come back as a new pick: the issue window overlaps the previous build by 6 hours,
+// so an article published just before one build is still inside the next build's window (14 Dec 2026 repeat).
+export function publishedLinks(editions) {
+  const keys = new Set();
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    if (typeof o.url === "string" && /^https?:\/\//.test(o.url)) keys.add(linkKey(o.url));
+    Object.values(o).forEach(walk);
+  };
+  walk(editions);
+  return keys;
+}
