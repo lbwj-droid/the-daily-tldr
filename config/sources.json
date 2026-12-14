@@ -23,7 +23,8 @@
       "name": "The Guardian World",
       "role": "detect",
       "url": "https://www.theguardian.com/world/rss",
-      "kind": "rss"
+      "kind": "rss",
+      "status": "off"
     },
     {
       "name": "NPR World",
@@ -199,7 +200,7 @@
     {
       "name": "AISA",
       "role": "prefer",
-      "url": "https://www.aisa.in",
+      "url": "https://www.aisa.in/",
       "kind": "site"
     },
     {

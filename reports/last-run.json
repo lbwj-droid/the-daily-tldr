@@ -1,26 +1,26 @@
 {
-  "started": "2026-12-11T01:15:26.448Z",
+  "started": "2026-12-14T01:15:26.417Z",
   "dryRun": false,
   "warnings": [],
   "usage": [
     {
       "step": "select",
       "model": "claude-opus-5-5",
-      "input_tokens": 62113,
+      "input_tokens": 49232,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 1754,
+      "output_tokens": 1653,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 62113,
-          "output_tokens": 1754,
+          "input_tokens": 49232,
+          "output_tokens": 1653,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -32,27 +32,27 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 1446
+        "thinking_tokens": 1252
       }
     },
     {
       "step": "rewrite",
       "model": "claude-opus-5-5",
-      "input_tokens": 2409,
+      "input_tokens": 2783,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 1214,
+      "output_tokens": 1197,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 2409,
-          "output_tokens": 1214,
+          "input_tokens": 2783,
+          "output_tokens": 1197,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -64,27 +64,27 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 1021
+        "thinking_tokens": 900
       }
     },
     {
       "step": "verify",
       "model": "claude-opus-5-5",
-      "input_tokens": 1089,
+      "input_tokens": 1565,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 203,
+      "output_tokens": 135,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 1089,
-          "output_tokens": 203,
+          "input_tokens": 1565,
+          "output_tokens": 135,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -96,14 +96,14 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 95
+        "thinking_tokens": 0
       }
     }
   ],
   "sourcesFrom": "sheet",
-  "date": "2026-12-11",
-  "issue": 14,
-  "lookbackHours": 102,
+  "date": "2026-12-14",
+  "issue": 15,
+  "lookbackHours": 78,
   "focus": [],
   "arcs": {
     "active": [
@@ -133,17 +133,17 @@
     {
       "source": "BBC Entertainment",
       "ok": true,
-      "items": 27
+      "items": 22
     },
     {
       "source": "BBC India",
       "ok": true,
-      "items": 35
+      "items": 34
     },
     {
       "source": "BBC World",
       "ok": true,
-      "items": 36
+      "items": 29
     },
     {
       "source": "Breaking Points",
@@ -165,7 +165,7 @@
     {
       "source": "Democracy Now",
       "ok": true,
-      "items": 36
+      "items": 39
     },
     {
       "source": "Dhruv Rathee",
@@ -221,7 +221,7 @@
     {
       "source": "IndiaSpend",
       "ok": true,
-      "items": 2,
+      "items": 3,
       "via": "feed"
     },
     {
@@ -233,7 +233,7 @@
     {
       "source": "Know Your Meme",
       "ok": true,
-      "items": 4
+      "items": 2
     },
     {
       "source": "Meghnerd",
@@ -315,11 +315,6 @@
       "via": "feed"
     },
     {
-      "source": "The Guardian World",
-      "ok": false,
-      "error": "HTTP 403"
-    },
-    {
       "source": "The Hindu",
       "ok": true,
       "items": 60
@@ -327,7 +322,7 @@
     {
       "source": "The India Forum",
       "ok": true,
-      "items": 37,
+      "items": 38,
       "via": "page links"
     },
     {
@@ -342,82 +337,89 @@
     }
   ],
   "emptyFeeds": [],
-  "videosDroppedTooLong": 3,
+  "videosDroppedTooLong": 10,
   "videosLengthUnknown": 0,
-  "candidates": 449,
+  "candidates": 361,
   "focusCoverage": {},
   "budget": {
     "maxLinks": 6,
-    "editorLinks": 1,
-    "pinned": 1,
-    "claudeLinks": 3,
+    "editorLinks": 0,
+    "pinned": 0,
+    "claudeLinks": 5,
     "claudeLead": true
   },
   "feedback": {
     "removed": 3,
     "moved": 0,
     "promoted": 0,
-    "added": 9,
+    "added": 7,
     "retagged": 0,
     "important": 0,
-    "editorLinks": 1,
+    "editorLinks": 2,
     "ownHidden": 0,
-    "read": 1,
-    "desk": 5
+    "read": 0,
+    "desk": 6
   },
   "extraPicks": [],
-  "factCheck": [
-    {
-      "rejected": "Jacobin asks: could India's young protesters be the end of Modi?",
-      "original": "Could This Be the End of Modi?",
-      "problem": "Added outlet name 'Jacobin'"
-    }
-  ],
+  "factCheck": [],
   "factCheckInputs": [
     {
-      "original": "Delimitation protest: Student leader Neha Bora, activist Anjali Bharadwaj among 50 persons detained",
-      "summary": "The police said that no permission was sought to hold the demonstration near Nepal Embassy.",
-      "rewrite": "DELIMITATION PROTEST: NEHA BORA, ANJALI BHARADWAJ AMONG 50 DETAINED",
+      "original": "Delimitation bill becomes law after president’s assent",
+      "summary": "Droupadi Murmu approved the legislation after more than 50% of the states ratified it, as is required for a constitutional amendment.",
+      "rewrite": "DELIMITATION BILL IS LAW: PRESIDENT SIGNS AFTER MAJORITY OF STATES RATIFY",
       "supported": true
     },
     {
-      "original": "Could This Be the End of Modi?",
-      "summary": "India’s young protesters turned an insult into a movement. Now they’re taking on the BJP’s assault on the vote.",
-      "rewrite": "Jacobin asks: could India's young protesters be the end of Modi?",
-      "supported": false
+      "original": "‘Perverse and dictatorial’: Allahabad HC quashes journalist’s detention, strips Noida DM Medha Roopam of NSA powers",
+      "summary": "The Allahabad high court on December 10 quashed the preventive detention of 61-year-old journalist Satyam Verma under the National Security Act (NSA), 1980, in connection with the Noida workers’ protest in April this year. In a scathing order, the court obser…",
+      "rewrite": "HC quashes journalist's NSA detention, takes Noida DM's NSA powers away",
+      "supported": true
     },
     {
-      "original": "Noida workers’ protest: Journalist’s detention quashed, HC tells UP not to let DM pass NSA orders",
-      "summary": "The bench also told the Uttar Pradesh government to pay Satyam Verma Rs 10 lakh as compensation within 30 days.",
-      "rewrite": "HC quashes Noida journalist's detention, bills UP Rs 10 lakh",
+      "original": "About 40 Indian miners trapped after explosion in coal mine",
+      "summary": "About 40 miners are believed to be trapped and waiting to be evacuated, following an explosion in an underground coal mine in the Indian state of West Bengal on Sunday, authorities said.",
+      "rewrite": "About 40 miners trapped after explosion in West Bengal coal mine",
       "supported": true
     },
     {
       "original": "AI's entry-level job losses have a domino effect",
       "summary": "Many experts have warned of AI's impact on entry-level workers, but far fewer have addressed what that displacement could mean for the broader economy. Now, the warnings are starting to become realit...",
-      "rewrite": "AI taking entry-level jobs could ripple through the whole economy",
+      "rewrite": "AI's hit to entry-level jobs is starting to ripple through the economy",
+      "supported": true
+    },
+    {
+      "original": "Trump urges ‘respect’ for Putin as UK vows to confront Russian leader at G20",
+      "summary": "US President Donald Trump said on Sunday he expected world leaders to be “respectful” when Russian President Vladimir Putin joins the G20 summit by video link. British Prime Minister Andy Burnham had vowed to “call out” Putin over the war in Ukraine. Trump is…",
+      "rewrite": "Trump asks G20 to be 'respectful' to Putin. UK PM vows to call him out.",
+      "supported": true
+    },
+    {
+      "original": "KRYSTAL X ZOHRAN: AOC, 2028, Tax The Rich, Jacky Liang",
+      "summary": "Krystal interviews NYC Mayor Zohran Mamdani on AOC, 2028, taxing the rich, Jacky Liang and more. Update from NYC Mayors Office: Under the agreement reached last night, the Delivery Protection Act would give companies like Amazon three ways to come into compli…",
+      "rewrite": "Krystal sits down with NYC Mayor Mamdani: AOC, 2028, taxing the rich",
       "supported": true
     }
   ],
   "links": 6,
   "arcLinks": {
-    "America's anti-establishment revolt": 0,
-    "Youth fighting back": 5,
+    "America's anti-establishment revolt": 1,
+    "Youth fighting back": 2,
     "AI and society": 1,
     "new": 0,
-    "none": 0
+    "none": 2
   },
   "arcReport": {
     "issues": [
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-14"
     ],
     "arcs": [
       {
         "arc": "America's anti-establishment revolt",
         "status": "active",
-        "links": 0,
+        "links": 1,
         "clicks": 0,
-        "last_link": ""
+        "last_link": "2026-12-14"
       },
       {
         "arc": "Gen Z protests and education",
@@ -450,34 +452,34 @@
       {
         "arc": "Youth fighting back",
         "status": "active",
-        "links": 4,
-        "clicks": 0,
-        "last_link": "2026-12-11"
+        "links": 6,
+        "clicks": 1,
+        "last_link": "2026-12-14"
       },
       {
         "arc": "AI and society",
         "status": "active",
-        "links": 1,
+        "links": 2,
         "clicks": 0,
-        "last_link": "2026-12-11"
+        "last_link": "2026-12-14"
       }
     ],
     "links": {
-      "total": 6,
-      "withArc": 5
+      "total": 12,
+      "withArc": 9
     },
     "clicks": {
-      "total": 0,
-      "onArcLinks": 0,
-      "onPrimers": 0,
-      "onOtherLinks": 0
+      "total": 10,
+      "onArcLinks": 1,
+      "onPrimers": 8,
+      "onOtherLinks": 1
     },
     "questions": 0
   },
   "picks": {
-    "india": 4,
+    "india": 2,
     "ai": 1,
-    "world": 0,
+    "world": 2,
     "health": 0,
     "strange": 0
   },
@@ -485,29 +487,41 @@
     {
       "section": "lead",
       "path": "consensus",
-      "story": "Student leader Neha Bora detained, booked over anti-SIR protest",
+      "story": "Delimitation bill becomes law after President's assent",
       "source": "Scroll"
     },
     {
       "section": "india",
       "path": "independent",
-      "story": "Explainer: can India's young protesters take on the BJP?",
-      "source": "Jacobin"
+      "story": "Allahabad HC quashes journalist's NSA detention over Noida protest",
+      "source": "Alt News"
     },
     {
       "section": "india",
       "path": "consensus",
-      "story": "High Court quashes journalist's NSA detention, curbs Noida DM",
-      "source": "Scroll"
+      "story": "Dozens of miners trapped after Bengal coal mine blast",
+      "source": "France 24"
     },
     {
       "section": "ai",
       "path": "independent",
       "story": "AI's entry-level job losses ripple through the economy",
       "source": "The Deep View"
+    },
+    {
+      "section": "world",
+      "path": "consensus",
+      "story": "Trump hosts G20 at his resort, Putin joins by video",
+      "source": "France 24"
+    },
+    {
+      "section": "world",
+      "path": "independent",
+      "story": "Mayor Zohran Mamdani on taxing the rich and 2028",
+      "source": "Breaking Points"
     }
   ],
-  "lead": "DELIMITATION PROTEST: NEHA BORA, ANJALI BHARADWAJ AMONG 50 DETAINED",
-  "finished": "2026-12-11T01:16:11.079Z",
-  "estimatedCostUsd": 0.3259
+  "lead": "DELIMITATION BILL IS LAW: PRESIDENT SIGNS AFTER MAJORITY OF STATES RATIFY",
+  "finished": "2026-12-14T01:16:07.859Z",
+  "estimatedCostUsd": 0.274
 }

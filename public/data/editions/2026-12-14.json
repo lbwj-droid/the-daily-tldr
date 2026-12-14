@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-14",
+  "issue": 15,
+  "publish_at": "2026-12-14T03:30:00.000Z",
+  "generated_at": "2026-12-14T01:16:04.788Z",
+  "window_hours": 78,
+  "desk": null,
+  "desks": [],
+  "lead": {
+    "id": "b7404eb4ab",
+    "section": "lead",
+    "rank": 0,
+    "headline": "DELIMITATION BILL IS LAW: PRESIDENT SIGNS AFTER MAJORITY OF STATES RATIFY",
+    "original_headline": "Delimitation bill becomes law after president’s assent",
+    "url": "https://scroll.in/latest/1097718/delimitation-bill-becomes-law-after-presidents-assent?utm_source=rss&utm_medium=public",
+    "source": "Scroll",
+    "kind": "article",
+    "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/215005-hntsikffor-1786455925.jpeg",
+    "arc": "Youth fighting back",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "7b675dbf7a",
+          "section": "india",
+          "rank": 1,
+          "headline": "HC quashes journalist's NSA detention, takes Noida DM's NSA powers away",
+          "original_headline": "‘Perverse and dictatorial’: Allahabad HC quashes journalist’s detention, strips Noida DM Medha Roopam of NSA powers",
+          "url": "https://www.altnews.in/perverse-and-dictatorial-allahabad-hc-quashes-journalists-detention-strips-noida-dm-medha-roopam-of-nsa-powers/",
+          "source": "Alt News",
+          "kind": "article",
+          "thumbnail": "https://www.altnews.in/wp-content/uploads/2026/12/Copy-of-FI-Kit-2026-12-11T020858.831.png",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "52ca3cdf85",
+          "section": "india",
+          "rank": 2,
+          "headline": "About 40 miners trapped after explosion in West Bengal coal mine",
+          "original_headline": "About 40 Indian miners trapped after explosion in coal mine",
+          "url": "https://www.france24.com/en/asia-pacific/20261213-about-40-indian-miners-trapped-after-explosion-in-coal-mine",
+          "source": "France 24",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "150b90abb8",
+          "section": "ai",
+          "rank": 1,
+          "headline": "AI's hit to entry-level jobs is starting to ripple through the economy",
+          "original_headline": "AI's entry-level job losses have a domino effect",
+          "url": "https://www.thedeepview.com/articles/ai-s-entry-level-job-losses-have-a-domino-effect",
+          "source": "The Deep View",
+          "kind": "article",
+          "thumbnail": "https://cdn.sanity.io/images/0no9te5e/production/df0d5a9391fa1e478f56a2736f13eaff36a8dc9a-1774x887.png?rect=42,0,1690,887&w=1200&h=630&fm=jpg&fit=max",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "cb1cb982cc",
+          "section": "world",
+          "rank": 1,
+          "headline": "Trump asks G20 to be 'respectful' to Putin. UK PM vows to call him out.",
+          "original_headline": "Trump urges ‘respect’ for Putin as UK vows to confront Russian leader at G20",
+          "url": "https://www.france24.com/en/americas/20261214-trump-calls-for-respect-for-putin-as-uk-vows-to-confront-russian-leader-at-g20",
+          "source": "France 24",
+          "kind": "article",
+          "thumbnail": "https://s.france24.com/media/display/de1ed06c-f6a4-11f1-9fb2-2733bb4eb9ba/w:1024/p:16x9/Part-GTY-2309587427-1-1-0.jpg"
+        },
+        {
+          "id": "00f3ec3464",
+          "section": "world",
+          "rank": 2,
+          "headline": "Krystal sits down with NYC Mayor Mamdani: AOC, 2028, taxing the rich",
+          "original_headline": "KRYSTAL X ZOHRAN: AOC, 2028, Tax The Rich, Jacky Liang",
+          "url": "https://www.youtube.com/watch?v=JUIuIhnNgrI",
+          "source": "Breaking Points",
+          "kind": "video",
+          "arc": "America's anti-establishment revolt"
+        }
+      ]
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "helpline": true,
+      "items": []
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "items": []
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress."
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer.",
+      "primer": {
+        "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+        "headline": "India's young people and the fight over the vote",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
