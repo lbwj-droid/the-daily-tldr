@@ -214,7 +214,10 @@ async function main() {
   // Section maxima are Claude's own quota: the editor's links placed in India or World come on top of it, and only the
   // issue-wide budget squeezes Claude's share.
   const caps = sections.filter((s) => s.max > 0);
-  report.budget = { maxLinks: settings.maxLinks, editorLinks: manual.all.length, pinned: pinCount, claudeLinks: budget, claudeLead: needLead };
+  // Sections that take their first place before any section takes a second (settings.firstPlaces; Lester, 14 Dec 2026:
+  // World keeps one place). A section that already has a link in this issue (the editor's or a primer) is left out.
+  const firstPlaces = (settings.firstPlaces || []).filter((k) => caps.some((s) => s.key === k) && !(manual.bySection[k] || []).length && !primers.pins.some((p) => p.section === k));
+  report.budget = { maxLinks: settings.maxLinks, editorLinks: manual.all.length, pinned: pinCount, claudeLinks: budget, claudeLead: needLead, firstPlaces };
   if (manual.all.length + pinCount > settings.maxLinks) report.warnings.push(`The editor's links and pinned links (${manual.all.length + pinCount}) exceed the ${settings.maxLinks}-link limit; all were kept`);
 
   // 5. Pick the stories.
@@ -226,11 +229,11 @@ async function main() {
     // The editor's edits to recent issues (hides, moves, promotions, his own and hand-added links) steer this pick.
     const feedback = editorFeedback(await previousEditions(settings.today, settings.feedbackIssues ?? 4), todayRows, clickRows, { deskRows });
     report.feedback = feedback.counts;
-    const res = await selectStories({ client, settings, editorial, candidates, sections: caps, budget, needLead, manual: manual.all, windowText, arcs: arcs.active, extraMax: settings.extraMax || 0, feedback: feedback.text });
+    const res = await selectStories({ client, settings, editorial, candidates, sections: caps, budget, needLead, manual: manual.all, windowText, arcs: arcs.active, extraMax: settings.extraMax || 0, feedback: feedback.text, firstPlaces });
     report.usage.push({ step: "select", model: res.model, ...res.usage });
     selection = res.data;
   }
-  const picks = validatePicks(selection, byCid, settings, caps, budget, needLead, arcs.active, settings.extraMax || 0);
+  const picks = validatePicks(selection, byCid, settings, caps, budget, needLead, arcs.active, settings.extraMax || 0, firstPlaces);
   report.extraPicks = picks.filter((p) => p.extra).map((p) => `${p.section}: ${p.title}`);
   // The editor's links without an arc of his own take the arc Claude tagged them with.
   for (const t of selection.editor_arcs || []) {

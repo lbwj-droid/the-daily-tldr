@@ -174,11 +174,13 @@ test("primers: a new primer is a Start here link in its arc's section once, then
   assert.deepEqual(first.edition.arcs[0].primer, { url: "https://example.org/explainer", headline: "The data bill in 10 minutes", source: "example.org", kind: "article" });
   assert.ok(first.report.warnings.some((w) => /primer "not a link" is not a link/.test(w)));
   assert.equal(first.report.budget.pinned, 1, "the Start here link counts towards the limit");
+  assert.ok(!first.report.budget.firstPlaces.includes("india"), "a section the primer already fills needs no first place");
 
   const again = dryRun({ out, date: "2026-11-02", inbox: { arcs } });
   assert.ok(!allItems(again.edition).some((i) => i.primer), "later issues show it only behind the label");
   assert.equal(again.edition.arcs[0].primer.url, "https://example.org/explainer");
   assert.equal(again.report.budget.pinned, 0);
+  assert.deepEqual(again.report.budget.firstPlaces, ["india", "world", "ai"], "with no primer every section keeps its first place");
 });
 
 test("restart: with startIssue the recap counts from that issue and older issues stay out of the arc report", () => {
