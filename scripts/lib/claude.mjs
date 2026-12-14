@@ -43,7 +43,8 @@ const pickShape = (sectionKeys, arcNames, extra = false) => ({
 // budget: total links Claude may pick across all sections (the lead not included). needLead: false when the editor set the lead.
 // arcs: the active story arcs [{name}] (empty: no arc tagging). Then editor_arcs tags the editor's own links too.
 // extraMax: how many must-not-miss picks may run beyond the room (0: none). feedback: the editor's recent edits.
-export async function selectStories({ client, settings, editorial, candidates, sections, budget, needLead, manual, windowText, arcs = [], extraMax = 0, feedback = "" }) {
+// firstPlaces: sections that take their first place before any section takes a second (see scripts/lib/picks.mjs).
+export async function selectStories({ client, settings, editorial, candidates, sections, budget, needLead, manual, windowText, arcs = [], extraMax = 0, feedback = "", firstPlaces = [] }) {
   const keys = sections.map((s) => s.key);
   const arcNames = arcs.length ? arcs.map((a) => a.name) : null;
   const picksSchema = { type: "array", items: pickShape(keys, arcNames, extraMax > 0), description: "section picks in rank order within each section; never repeats the lead story" };
@@ -59,7 +60,7 @@ export async function selectStories({ client, settings, editorial, candidates, s
   }
   const schema = { type: "object", additionalProperties: false, required, properties };
   const sectionList = [
-    `This issue has room for ${budget} section links in total${needLead ? ", plus the lead" : " (the editor has chosen the lead himself, so do not pick one)"}. Spread them across the sections below in the order listed, each up to its maximum. Fewer strong links beat a full page of weak ones.`,
+    `This issue has room for ${budget} section links in total${needLead ? ", plus the lead" : " (the editor has chosen the lead himself, so do not pick one)"}. Spread them across the sections below in the order listed, each up to its maximum.${firstPlaces.length ? ` First give ${firstPlaces.join(", ")} one link each, in that order, then the second links in the order listed: when room is short, a section loses its second link before another section goes empty.` : ""} Fewer strong links beat a full page of weak ones.`,
     ...sections.map((s) => `- ${s.key} (${s.title}): up to ${s.max}. Covers ${s.covers}.`),
     ...(extraMax > 0
       ? [`\nBeyond that room you may add up to ${extraMax} extra picks, marked extra: true, in any section above, only for a story the readers must not miss this period (one they would be embarrassed not to know at dinner). Most issues need none. The editor reviews every extra pick.`]

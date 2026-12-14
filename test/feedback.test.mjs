@@ -110,3 +110,25 @@ test("feedback: the arc he typed on a hand-added link, and his Desk notes with t
   assert.match(text, /DESK NOTE by the editor: "This meme explains SIR in 10 seconds" \(instagram\.com\)\. Line shown under it: "Watch before the India links"\. Why: "they found SIR confusing on the call"/);
   assert.ok(!/Older note/.test(text), "Desk notes of issues outside the window are left out");
 });
+
+test("first places (Lester, 14 Dec 2026): World keeps one place, so a tight issue drops India's second pick", () => {
+  const caps3 = [{ key: "india", max: 2 }, { key: "ai", max: 1 }, { key: "world", max: 2 }];
+  const sel = { picks: [pick("c1", "india"), pick("c2", "india"), pick("c3", "ai"), pick("c4", "world"), pick("c5", "world")] };
+  const ids = (out) => out.map((p) => `${p.section}:${p.cid}`);
+  // Before: listed order, so World gives way first.
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 3, false)), ["india:c1", "india:c2", "ai:c3"]);
+  const first = ["india", "world", "ai"];
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 3, false, [], 0, first)), ["india:c1", "world:c4", "ai:c3"]);
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 2, false, [], 0, first)), ["india:c1", "world:c4"]);
+  // With room for 4 or 5 the issue is the same as before.
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 4, false, [], 0, first)).sort(), ["ai:c3", "india:c1", "india:c2", "world:c4"]);
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 5, false, [], 0, first)).sort(), ["ai:c3", "india:c1", "india:c2", "world:c4", "world:c5"]);
+  // World already filled (by a primer or the editor): the build leaves it out, and the old order holds.
+  assert.deepEqual(ids(validatePicks(sel, byCid, settings, caps3, 3, false, [], 0, ["india", "ai"])), ["india:c1", "ai:c3", "india:c2"]);
+  // No World pick at all: its place goes back to the others.
+  const noWorld = { picks: sel.picks.filter((p) => p.section !== "world") };
+  assert.deepEqual(ids(validatePicks(noWorld, byCid, settings, caps3, 3, false, [], 0, first)), ["india:c1", "ai:c3", "india:c2"]);
+  // A rejected first World pick (paywalled) hands the place to the next World pick.
+  const pw = new Map([...byCid].map(([k, v]) => [k, k === "c4" ? { ...v, paywalled: true } : v]));
+  assert.deepEqual(ids(validatePicks(sel, pw, settings, caps3, 3, false, [], 0, first)), ["india:c1", "world:c5", "ai:c3"]);
+});

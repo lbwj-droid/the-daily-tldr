@@ -69,6 +69,7 @@
   "minLookbackHours": 30,
   "maxLookbackHours": 120,
   "maxLinks": 6,
+  "firstPlaces": ["india", "world", "ai"],
   "picksMax": 9,
   "hindiMax": 3,
   "maxVideoMinutes": 30,
