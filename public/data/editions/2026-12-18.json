@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-18",
+  "issue": 16,
+  "publish_at": "2026-12-18T03:30:00.000Z",
+  "generated_at": "2026-12-18T01:16:35.977Z",
+  "window_hours": 102,
+  "desk": {
+    "teaser": "A website will never ask you to press keys, open a command window or paste something to prove you’re human!"
+  },
+  "desks": [
+    {
+      "teaser": "A website will never ask you to press keys, open a command window or paste something to prove you’re human!"
+    }
+  ],
+  "lead": {
+    "id": "955ab3c593",
+    "section": "lead",
+    "rank": 0,
+    "headline": "BENGAL MINE BLAST: 33 DEAD, SEARCH CONTINUES FOR 29",
+    "original_headline": "Bengal mine blast: 33 dead, search for 29 continues",
+    "url": "https://scroll.in/latest/1097811/bengal-mine-blast-33-dead-search-for-29-continues?utm_source=rss&utm_medium=public",
+    "source": "Scroll",
+    "kind": "article",
+    "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/217068-fzypvsqmuz-1797494181.jpg",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "d0bf0623d4",
+          "section": "india",
+          "rank": 1,
+          "headline": "Helping deleted voters gets five youths a 10-hr detention and an FIR",
+          "original_headline": "After 10-hr detention, FIR against five youths helping deleted voters in Murshidabad",
+          "url": "https://www.altnews.in/after-10-hr-detention-fir-against-five-youths-helping-deleted-voters-in-murshidabad/",
+          "source": "Alt News",
+          "kind": "article",
+          "thumbnail": "https://www.altnews.in/wp-content/uploads/2026/12/sir-1024x576.jpg",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "1092941b23",
+          "section": "india",
+          "rank": 2,
+          "headline": "$500B Trump-Modi trade deal? 'Nothing in it for India,' says Jayati Ghosh",
+          "original_headline": "\"There's Nothing in It for India\": Economist Jayati Ghosh on Trump's $500B Trade Deal with Modi",
+          "url": "http://www.democracynow.org/2026/12/16/trumps_trade_deal_with_india",
+          "source": "Democracy Now",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "d6cbf1fb6b",
+          "section": "ai",
+          "rank": 1,
+          "headline": "AI is replacing entry-level workers. What that means for the economy is still unclear",
+          "original_headline": "The missing math in AI’s jobs debate",
+          "url": "https://www.thedeepview.com/articles/the-missing-math-in-ai-s-jobs-debate",
+          "source": "The Deep View",
+          "kind": "article",
+          "thumbnail": "https://cdn.sanity.io/images/0no9te5e/production/b19394b0e183c36cbe53702f87e0f7f8b7918899-1456x816.png?rect=0,26,1456,764&w=1200&h=630&fm=jpg&fit=max",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "33a226a387",
+          "section": "world",
+          "rank": 1,
+          "headline": "Trump's bad day: GOP overrides his Epstein files veto, grills commerce sec on Nvidia",
+          "original_headline": "Trump’s Epstein and Nvidia Cover-Ups Just Imploded Simultaneously",
+          "url": "https://zeteo.com/p/trump-epstein-nvidia-cover-ups-implode",
+          "source": "Zeteo",
+          "kind": "article",
+          "thumbnail": "https://substackcdn.com/image/fetch/$s_!RbSx!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4a645765-a9d2-4ab6-9983-fbda79a81e4f_1800x1200.jpeg",
+          "arc": "America's anti-establishment revolt"
+        },
+        {
+          "id": "6b132e68ad",
+          "section": "world",
+          "rank": 2,
+          "headline": "Zelensky says Trump is 'taking Russia's side' as EU chiefs rally behind Kyiv",
+          "original_headline": "Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs",
+          "url": "https://www.france24.com/en/europe/20261218-zelensky-accuses-trump-of-taking-russia-side-after-meeting-eu-chiefs",
+          "source": "France 24",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "helpline": true,
+      "items": []
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "items": []
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress."
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer.",
+      "primer": {
+        "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+        "headline": "India's young people and the fight over the vote",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
