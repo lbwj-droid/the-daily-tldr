@@ -50,3 +50,4 @@ Session 3 additions (2 Dec): the fresh start date; which arcs are `active` now (
 - Every change on a branch, `npm test`, Playwright screenshot at iPhone width, merge only after Lester says "merge".
 - Diagnose from the repository (`reports/last-run.json`, `public/data/editions/*.json`) and Lester's debug links; this container cannot reach the live site, YouTube or Google.
 - Lester mixes up the Inbox (read only at build time, Mon/Fri about 05:00 Dubai) and the Today tab (live within a minute). Most "it doesn't show" reports come from that; check which tab first.
+- The Desk tab mixes both: an undated row shows live on the current issue at once and is also taken by the next build, because only a build marks a row used (18 Dec, issue 16 repeated a 14 Dec note).
