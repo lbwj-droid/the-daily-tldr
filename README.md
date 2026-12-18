@@ -35,7 +35,7 @@ A Drudge-style link board for five readers aged 19 to 25 in India. Two issues a 
 | `subscriber` | `yes` adds a [subscriber] tag. |
 | `status` | Filled in by the pipeline (`used <date>`). Clear it to reuse the row. |
 
-**Desk:** "Notes from the news desk", above the lead. One row per issue: `teaser` (one line) and `url` (a Google Doc shared as "anyone with the link can view"). With a blank `issue_date` it goes in the next issue. To add a note after an issue is out, put that issue's date in `issue_date`. No row means no Desk box.
+**Desk:** "Notes from the news desk", above the lead. One row per issue: `teaser` (one line) and `url` (a Google Doc shared as "anyone with the link can view"). Every row needs the issue's date in `issue_date` (for the next issue, its Monday or Friday date; for a note added after an issue is out, that issue's date). A row with a blank `issue_date` never shows, and each build names it in the run report notes (not a warning, so the run still passes) (from 18 Dec 2026). No row means no Desk box.
 
 **Today:** one row per link in recent issues. Edits show on the site within about a minute.
 

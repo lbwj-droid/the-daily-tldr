@@ -16,7 +16,7 @@ import { editorFeedback } from "./lib/feedback.mjs";
 import { loadFocus, effectiveSections, focusPromptBlock, focusToneBlock } from "./lib/focus.mjs";
 import { loadSources, writeSourceHealth, saveCopy } from "./lib/sources.mjs";
 import { driveFileId, fileInFolder } from "../lib/drive.mjs";
-import { deskRowsFor, deskNote } from "../lib/desk.mjs";
+import { deskRowsFor, deskNote, undatedDeskRows } from "../lib/desk.mjs";
 import { sheetsConfigured, ensureTabs, readRows, writeRows, clearTab, appendRows, toRow, columnOf, TABS } from "../lib/sheets.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -395,6 +395,7 @@ async function main() {
     }
   }
   report.warnings.push(...manual.warnings);
+  if (manual.notes.length) report.notes = [...(report.notes || []), ...manual.notes];
   report.picks = Object.fromEntries(edition.sections.map((s) => [s.key, s.items.length]));
   report.picksDetail = picks.map((p) => ({ section: p.isLead ? "lead" : p.section, path: p.path, story: p.story, source: p.source, hindi: p.hindi || undefined }));
   report.lead = edition.lead?.headline;
@@ -409,7 +410,7 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
     return (!status || status === usedMark(today)) && (!r.issue_date || r.issue_date <= today);
   };
   const keys = new Set(sections.map((s) => s.key));
-  const out = { lead: null, picks: [], bySection: {}, all: [], usedRows: [], warnings: [], desks: [], deskRows: [] };
+  const out = { lead: null, picks: [], bySection: {}, all: [], usedRows: [], warnings: [], notes: [], desks: [], deskRows: [] };
   let n = 0;
   for (const r of inboxRows.filter((x) => due(x) && /^https?:\/\//.test(String(x.url || "").trim()))) {
     let section = String(r.section || "").trim().toLowerCase().replace(/[^a-z]/g, "");
@@ -471,8 +472,11 @@ async function collectManual(inboxRows, deskRows, sections, settings, knownArcs 
     else if (section === "picks") out.picks.push(item);
     else (out.bySection[section] ||= []).push(item);
   }
-  // Up to 3 Desk notes, in Sheet order, skipping rows marked hide (lib/desk.mjs).
+  // Up to 3 Desk notes dated for this issue, in Sheet order, skipping rows marked hide (lib/desk.mjs).
   out.deskRows = deskRowsFor(deskRows, today);
+  for (const r of undatedDeskRows(deskRows)) {
+    out.notes.push(`Desk row ${r._row ?? "?"} has no issue_date, so it is not shown: "${String(r.teaser || r.url).slice(0, 60)}"`);
+  }
   out.desks = out.deskRows.map((r) => {
     const n = deskNote(r);
     return { ...n, teaser: n.teaser || "Notes from the news desk" };

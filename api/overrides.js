@@ -44,7 +44,7 @@ export default async function handler(req, res) {
         thumbnail: clean(r.thumbnail) || undefined,
         pinned: true,
       }));
-    // The Desk notes for this issue: rows dated for it, or undated rows not yet used, minus any marked hide, in
+    // The Desk notes for this issue: rows dated for it (an undated row never shows), minus any marked hide, in
     // Sheet order (lib/desk.mjs). A link is optional; without one the teaser shows as plain text.
     const desks = deskRowsFor(desk, date).map(deskNote);
     // ?debug=1 lists the dates the Today tab holds, to diagnose edits that do not show.
