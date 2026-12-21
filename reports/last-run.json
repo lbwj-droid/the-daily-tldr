@@ -1,26 +1,26 @@
 {
-  "started": "2026-12-18T01:15:48.753Z",
+  "started": "2026-12-21T01:15:32.037Z",
   "dryRun": false,
   "warnings": [],
   "usage": [
     {
       "step": "select",
       "model": "claude-opus-5-5",
-      "input_tokens": 60764,
+      "input_tokens": 48641,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 2423,
+      "output_tokens": 1752,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 60764,
-          "output_tokens": 2423,
+          "input_tokens": 48641,
+          "output_tokens": 1752,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -32,27 +32,27 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 2024
+        "thinking_tokens": 1400
       }
     },
     {
       "step": "rewrite",
       "model": "claude-opus-5-5",
-      "input_tokens": 2878,
+      "input_tokens": 2672,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 1037,
+      "output_tokens": 657,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 2878,
-          "output_tokens": 1037,
+          "input_tokens": 2672,
+          "output_tokens": 657,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -64,27 +64,59 @@
         }
       ],
       "output_tokens_details": {
-        "thinking_tokens": 733
+        "thinking_tokens": 410
       }
     },
     {
       "step": "verify",
       "model": "claude-opus-5-5",
-      "input_tokens": 1542,
+      "input_tokens": 1278,
       "cache_creation_input_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation": {
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 135,
+      "output_tokens": 114,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard",
       "iterations": [
         {
-          "input_tokens": 1542,
-          "output_tokens": 135,
+          "input_tokens": 1278,
+          "output_tokens": 114,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "type": "message",
+          "model": null
+        }
+      ],
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    {
+      "step": "recap",
+      "model": "claude-opus-5-5",
+      "input_tokens": 2485,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 955,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "iterations": [
+        {
+          "input_tokens": 2485,
+          "output_tokens": 955,
           "cache_read_input_tokens": 0,
           "cache_creation_input_tokens": 0,
           "cache_creation": {
@@ -101,9 +133,9 @@
     }
   ],
   "sourcesFrom": "sheet",
-  "date": "2026-12-18",
-  "issue": 16,
-  "lookbackHours": 102,
+  "date": "2026-12-21",
+  "issue": 17,
+  "lookbackHours": 78,
   "focus": [],
   "arcs": {
     "active": [
@@ -133,17 +165,17 @@
     {
       "source": "BBC Entertainment",
       "ok": true,
-      "items": 17
+      "items": 28
     },
     {
       "source": "BBC India",
       "ok": true,
-      "items": 26
+      "items": 27
     },
     {
       "source": "BBC World",
       "ok": true,
-      "items": 29
+      "items": 22
     },
     {
       "source": "Breaking Points",
@@ -165,7 +197,7 @@
     {
       "source": "Democracy Now",
       "ok": true,
-      "items": 39
+      "items": 40
     },
     {
       "source": "Dhruv Rathee",
@@ -233,7 +265,7 @@
     {
       "source": "Know Your Meme",
       "ok": true,
-      "items": 4
+      "items": 3
     },
     {
       "source": "Meghnerd",
@@ -322,7 +354,7 @@
     {
       "source": "The India Forum",
       "ok": true,
-      "items": 38,
+      "items": 37,
       "via": "page links"
     },
     {
@@ -338,97 +370,91 @@
   ],
   "emptyFeeds": [],
   "notes": [
-    "Skipped 6 links already shown in earlier issues"
+    "Skipped 9 links already shown in earlier issues"
   ],
-  "videosDroppedTooLong": 10,
+  "videosDroppedTooLong": 13,
   "videosLengthUnknown": 0,
-  "candidates": 426,
+  "candidates": 338,
   "focusCoverage": {},
   "budget": {
     "maxLinks": 6,
     "editorLinks": 0,
-    "pinned": 0,
-    "claudeLinks": 5,
+    "pinned": 1,
+    "claudeLinks": 4,
     "claudeLead": true,
     "firstPlaces": [
       "india",
-      "world",
       "ai"
     ]
   },
   "feedback": {
-    "removed": 1,
+    "removed": 2,
     "moved": 0,
     "promoted": 0,
-    "added": 8,
+    "added": 10,
     "retagged": 0,
     "important": 0,
-    "editorLinks": 2,
+    "editorLinks": 1,
     "ownHidden": 0,
     "read": 0,
-    "desk": 6
+    "desk": 8
   },
   "extraPicks": [],
   "factCheck": [],
   "factCheckInputs": [
     {
-      "original": "Bengal mine blast: 33 dead, search for 29 continues",
-      "summary": "Fifteen bodies were yet to be retrieved, officials said.",
-      "rewrite": "BENGAL MINE BLAST: 33 DEAD, SEARCH CONTINUES FOR 29",
+      "original": "Epstein Files: In Major Rebuke, Congress Overturns Trump Veto, Forcing Release of Millions of Pages",
+      "summary": "The House of Representatives and the Senate voted swiftly on Thursday to overturn President Donald Trump’s veto of a new Epstein Files Transparency Act, which he blocked late Wednesday with less than an hour to go before it would have gone into effect without…",
+      "rewrite": "CONGRESS OVERRIDES TRUMP VETO: MILLIONS OF EPSTEIN FILE PAGES HEADED OUT",
       "supported": true
     },
     {
-      "original": "After 10-hr detention, FIR against five youths helping deleted voters in Murshidabad",
-      "summary": "Five activists — Udvas Das, Jui Koley, Sananda Ghosh, Shourjyadipta Roy and Dhrubanil Ghosh — were detained for almost 10 hours at the Berhampore police station in Murshidabad district of West Bengal after police preempted a programme where the five were supp…",
-      "rewrite": "Helping deleted voters gets five youths a 10-hr detention and an FIR",
+      "original": "The Long Wait by India’s Educated Youth for a Decent Job",
+      "summary": "",
+      "rewrite": "Degree in hand, decent job still loading for India's educated youth",
       "supported": true
     },
     {
-      "original": "Trump’s Epstein and Nvidia Cover-Ups Just Imploded Simultaneously",
-      "summary": "Donald Trump had a terrible day on Capitol Hill, as Republicans voted to override his Epstein files veto and beat up his commerce secretary over the Nvidia scandal.",
-      "rewrite": "Trump's bad day: GOP overrides his Epstein files veto, grills commerce sec on Nvidia",
+      "original": "CLAT 2027 Results News: Students Allege Heavy AI Usage, Errors In Answer Key | FixClat Website",
+      "summary": "Was India's top law exam drafted using AI? Thousands of anxious students are asking that question now and challenging the results of CLAT 2027. The results came out on December 18, and within hours, objections began to pour in on social media. Students, paren…",
+      "rewrite": "Was CLAT 2027 drafted by AI? Students allege so, flag answer key errors",
       "supported": true
     },
     {
-      "original": "The missing math in AI’s jobs debate",
-      "summary": "AI is displacing entry-level workers. What that means for the broader economy is still up for debate. Last week, we covered a report from economic analysis firm Implan that modeled what happens when...",
-      "rewrite": "AI is replacing entry-level workers. What that means for the economy is still unclear",
+      "original": "FIR against Sonia Gandhi: Police have many questions to answer and documents to find",
+      "summary": "Establishing criminal liability will depend on the kind of evidence the Delhi Police is able to find.",
+      "rewrite": "FIR against Sonia Gandhi: now Delhi Police has to actually find evidence",
       "supported": true
     },
     {
-      "original": "\"There's Nothing in It for India\": Economist Jayati Ghosh on Trump's $500B Trade Deal with Modi",
-      "summary": "During the G20 summit, the United States reached a number of trade deals, including one with India that President Donald Trump described as “one of the biggest trade deals ever,” putting its value at $500 billion. Indian Prime Minister Narendra Modi also prai…",
-      "rewrite": "$500B Trump-Modi trade deal? 'Nothing in it for India,' says Jayati Ghosh",
-      "supported": true
-    },
-    {
-      "original": "Zelensky accuses Trump of 'taking Russia's side' after meeting EU chiefs",
-      "summary": "Ukrainian President Volodymyr Zelensky said Thursday he hoped to end Russia's war next year, as European leaders rallied behind Kyiv following a public clash with Donald Trump. The US president questioned Zelensky's commitment to a deal, prompting the Ukraini…",
-      "rewrite": "Zelensky says Trump is 'taking Russia's side' as EU chiefs rally behind Kyiv",
+      "original": "Nine killed in Bangladesh as Sheikh Hasina’s supporters clash with security forces",
+      "summary": "Tensions have escalated since the former prime minister announced earlier this month that she would return to the country before December ends.",
+      "rewrite": "Nine killed in Bangladesh as Hasina supporters clash with security forces",
       "supported": true
     }
   ],
   "links": 6,
   "arcLinks": {
-    "America's anti-establishment revolt": 1,
+    "America's anti-establishment revolt": 2,
     "Youth fighting back": 1,
     "AI and society": 1,
     "new": 0,
-    "none": 3
+    "none": 2
   },
   "arcReport": {
     "issues": [
       "2026-12-11",
       "2026-12-14",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-21"
     ],
     "arcs": [
       {
         "arc": "America's anti-establishment revolt",
         "status": "active",
-        "links": 2,
+        "links": 3,
         "clicks": 1,
-        "last_link": "2026-12-18"
+        "last_link": "2026-12-21"
       },
       {
         "arc": "Gen Z protests and education",
@@ -461,29 +487,48 @@
       {
         "arc": "Youth fighting back",
         "status": "active",
-        "links": 7,
+        "links": 8,
         "clicks": 6,
-        "last_link": "2026-12-18"
+        "last_link": "2026-12-21"
       },
       {
         "arc": "AI and society",
         "status": "active",
-        "links": 3,
-        "clicks": 1,
-        "last_link": "2026-12-18"
+        "links": 4,
+        "clicks": 2,
+        "last_link": "2026-12-21"
       }
     ],
     "links": {
-      "total": 18,
-      "withArc": 12
+      "total": 24,
+      "withArc": 15
     },
     "clicks": {
-      "total": 34,
-      "onArcLinks": 8,
+      "total": 39,
+      "onArcLinks": 9,
       "onPrimers": 9,
-      "onOtherLinks": 17
+      "onOtherLinks": 21
     },
-    "questions": 0
+    "questions": 0,
+    "soFarDrafts": {
+      "America's anti-establishment revolt": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress. In a major rebuke, Congress, GOP included, overrode Trump's veto on the Epstein files, forcing the release of millions of pages.",
+      "Youth fighting back": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. The delimitation bills, which enlarge the Lok Sabha and redraw its seats, are now law after a majority of states ratified them and the president signed. The voter-list revision (SIR) decides who stays on the roll; youths helping deleted voters have faced detention and an FIR. Arrests, like 50 detained at a delimitation protest, and shut protest sites decide who gets heard, though the Allahabad HC quashed a journalist's NSA detention. The government says these changes make elections fairer.",
+      "AI and society": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product. AI is replacing entry-level workers, with a possible domino effect on the economy that is still unclear, and students allege AI was heavily used in CLAT 2027."
+    },
+    "pilotMinutes": [
+      {
+        "issue_date": "2026-12-11",
+        "minutes": ""
+      },
+      {
+        "issue_date": "2026-12-14",
+        "minutes": ""
+      },
+      {
+        "issue_date": "2026-12-18",
+        "minutes": ""
+      }
+    ]
   },
   "picks": {
     "india": 2,
@@ -496,41 +541,35 @@
     {
       "section": "lead",
       "path": "consensus",
-      "story": "Bengal Chinakuri coal mine blast kills dozens",
-      "source": "Scroll"
+      "story": "Congress overrides Trump's veto, forcing Epstein files release",
+      "source": "Democracy Now"
     },
     {
       "section": "india",
       "path": "independent",
-      "story": "Youths helping deleted Bengal voters detained, booked",
-      "source": "Alt News"
-    },
-    {
-      "section": "world",
-      "path": "consensus",
-      "story": "Congress overrides Trump's Epstein veto, grills Lutnick on Nvidia",
-      "source": "Zeteo"
+      "story": "India's educated youth face a long wait for decent jobs",
+      "source": "The India Forum"
     },
     {
       "section": "ai",
       "path": "independent",
-      "story": "What AI job losses mean for entry-level workers",
-      "source": "The Deep View"
+      "story": "CLAT 2027 students allege AI-drafted paper and answer-key errors",
+      "source": "HW News English"
     },
     {
       "section": "india",
       "path": "consensus",
-      "story": "Jayati Ghosh: nothing for India in Trump trade deal",
-      "source": "Democracy Now"
+      "story": "Delhi Police FIR against Sonia Gandhi in voter-list case",
+      "source": "Scroll"
     },
     {
       "section": "world",
       "path": "consensus",
-      "story": "Zelensky accuses Trump of taking Russia's side",
-      "source": "France 24"
+      "story": "Deadly Bangladesh clashes ahead of Sheikh Hasina's planned return",
+      "source": "Scroll"
     }
   ],
-  "lead": "BENGAL MINE BLAST: 33 DEAD, SEARCH CONTINUES FOR 29",
-  "finished": "2026-12-18T01:16:38.238Z",
-  "estimatedCostUsd": 0.3326
+  "lead": "CONGRESS OVERRIDES TRUMP VETO: MILLIONS OF EPSTEIN FILE PAGES HEADED OUT",
+  "finished": "2026-12-21T01:16:21.798Z",
+  "estimatedCostUsd": 0.2899
 }

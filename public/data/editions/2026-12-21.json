@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-21",
+  "issue": 17,
+  "publish_at": "2026-12-21T03:30:00.000Z",
+  "generated_at": "2026-12-21T01:16:08.984Z",
+  "window_hours": 78,
+  "desk": null,
+  "desks": [],
+  "lead": {
+    "id": "0affa20686",
+    "section": "lead",
+    "rank": 0,
+    "headline": "CONGRESS OVERRIDES TRUMP VETO: MILLIONS OF EPSTEIN FILE PAGES HEADED OUT",
+    "original_headline": "Epstein Files: In Major Rebuke, Congress Overturns Trump Veto, Forcing Release of Millions of Pages",
+    "url": "http://www.democracynow.org/2026/12/18/epstein_files_transparency_act",
+    "source": "Democracy Now",
+    "kind": "article",
+    "thumbnail": "https://www.democracynow.org/images/story/32/84732/w320/SEG1-Katie-Epstein-Files.jpg",
+    "arc": "America's anti-establishment revolt",
+    "home": "world"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "e1d76c8333",
+          "section": "india",
+          "rank": 1,
+          "headline": "Degree in hand, decent job still loading for India's educated youth",
+          "original_headline": "The Long Wait by India’s Educated Youth for a Decent Job",
+          "url": "https://www.theindiaforum.in/forum/long-wait-indias-educated-youth-decent-job",
+          "source": "The India Forum",
+          "kind": "article",
+          "thumbnail": "https://www.theindiaforum.in/sites/default/files/styles/cover_story_small/public/field/image/2026/12/16/lead-image-2026-12-16t113607227-1797401300.png.webp?h=8b9affdf",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "081da20179",
+          "section": "india",
+          "rank": 2,
+          "headline": "FIR against Sonia Gandhi: now Delhi Police has to actually find evidence",
+          "original_headline": "FIR against Sonia Gandhi: Police have many questions to answer and documents to find",
+          "url": "https://scroll.in/article/1097872/fir-against-sonia-gandhi-police-have-many-questions-to-answer-and-documents-to-find?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "b21d0b088a",
+          "section": "ai",
+          "rank": 1,
+          "headline": "Was CLAT 2027 drafted by AI? Students allege so, flag answer key errors",
+          "original_headline": "CLAT 2027 Results News: Students Allege Heavy AI Usage, Errors In Answer Key | FixClat Website",
+          "url": "https://www.youtube.com/watch?v=knrNcLSfOlQ",
+          "source": "HW News English",
+          "kind": "video",
+          "thumbnail": "https://i.ytimg.com/vi/knrNcLSfOlQ/hqdefault.jpg",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "f9807776ac",
+          "section": "world",
+          "rank": 0,
+          "headline": "America's revolt against the establishment",
+          "original_headline": "America's revolt against the establishment",
+          "url": "https://docs.google.com/document/u/1/d/17gZAR76TNGh5J4I6wZ2USrrDDfBKLq2KoD2R1eOnDZk/mobilebasic",
+          "source": "docs.google.com",
+          "kind": "article",
+          "pinned": true,
+          "primer": true,
+          "arc": "America's anti-establishment revolt"
+        },
+        {
+          "id": "0f416ceade",
+          "section": "world",
+          "rank": 2,
+          "headline": "Nine killed in Bangladesh as Hasina supporters clash with security forces",
+          "original_headline": "Nine killed in Bangladesh as Sheikh Hasina’s supporters clash with security forces",
+          "url": "https://scroll.in/latest/1097874/nine-killed-in-bangladesh-as-sheikh-hasinas-supporters-clash-with-security-forces?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "helpline": true,
+      "items": []
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "items": []
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress.",
+      "primer": {
+        "url": "https://docs.google.com/document/u/1/d/17gZAR76TNGh5J4I6wZ2USrrDDfBKLq2KoD2R1eOnDZk/mobilebasic",
+        "headline": "America's revolt against the establishment",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer.",
+      "primer": {
+        "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+        "headline": "India's young people and the fight over the vote",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ],
+  "recap": {
+    "issues": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "arcs": [
+      {
+        "arc": "America's anti-establishment revolt",
+        "changed": "Congress overrode Trump's veto on the Epstein files, a major rebuke that forces the release of millions of pages. Republicans joined in and also grilled the commerce secretary on Nvidia. NYC Mayor Mamdani talked AOC, 2028 and taxing the rich.",
+        "question": "What did Congress do about Trump's veto on the Epstein files?",
+        "answer": "Overrode it, forcing release of millions of pages"
+      },
+      {
+        "arc": "Youth fighting back",
+        "changed": "The delimitation bill became law after a majority of states ratified it and the president signed. Student leader Neha Bora and activist Anjali Bharadwaj were among 50 detained at a delimitation protest, and five youths helping deleted voters in Murshidabad got a 10-hour detention and an FIR. The Allahabad HC quashed a Noida journalist's NSA detention and stripped the Noida DM of NSA powers.",
+        "question": "What happened to the delimitation bill after state ratification?",
+        "answer": "The president signed it into law"
+      },
+      {
+        "arc": "AI and society",
+        "changed": "Reports say AI is replacing entry-level workers and that this could ripple through the wider economy, though the full effect is still unclear. Students allege CLAT 2027 was heavily drafted with AI and flag errors in the answer key.",
+        "question": "What economic worry about AI ran through these stories?",
+        "answer": "Entry-level job losses rippling through the economy"
+      }
+    ]
+  }
+}
