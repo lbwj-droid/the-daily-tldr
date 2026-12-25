@@ -1,6 +1,12 @@
 {
-  "latest": "2026-12-21",
+  "latest": "2026-12-25",
   "editions": [
+    {
+      "date": "2026-12-25",
+      "issue": 18,
+      "publish_at": "2026-12-25T03:30:00.000Z",
+      "generated_at": "2026-12-25T01:16:13.118Z"
+    },
     {
       "date": "2026-12-21",
       "issue": 17,
@@ -42,25 +48,19 @@
       "issue": 11,
       "publish_at": "2026-11-30T03:30:00.000Z",
       "generated_at": "2026-11-30T01:16:15.732Z"
-    },
-    {
-      "date": "2026-11-27",
-      "issue": 10,
-      "publish_at": "2026-11-27T03:30:00.000Z",
-      "generated_at": "2026-11-27T04:17:28.621Z"
     }
   ],
   "dates": [
+    "2026-12-25",
     "2026-12-21",
     "2026-12-18",
     "2026-12-14",
     "2026-12-11",
     "2026-12-07",
     "2026-12-04",
-    "2026-11-30",
-    "2026-11-27"
+    "2026-11-30"
   ],
-  "lastIssue": 17,
+  "lastIssue": 18,
   "arcsSince": 14,
   "siteName": "The Daily TL;DR",
   "footerNote": "Clicks are counted so Uncle Lester knows what lands.",

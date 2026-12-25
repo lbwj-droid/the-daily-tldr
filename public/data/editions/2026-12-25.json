@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-25",
+  "issue": 18,
+  "publish_at": "2026-12-25T03:30:00.000Z",
+  "generated_at": "2026-12-25T01:16:13.118Z",
+  "window_hours": 102,
+  "desk": null,
+  "desks": [],
+  "lead": {
+    "id": "0dbfaec79d",
+    "section": "lead",
+    "rank": 0,
+    "headline": "BEWARE: MHA BARS FOREIGNERS FROM JOINING OR AIDING PROTESTS",
+    "original_headline": "BEWARE! Protest Ahead",
+    "url": "https://www.youtube.com/watch?v=vdrmEMz9ngc",
+    "source": "Peek TV",
+    "kind": "video",
+    "thumbnail": "https://i.ytimg.com/vi/vdrmEMz9ngc/hqdefault.jpg",
+    "arc": "Youth fighting back",
+    "home": "india"
+  },
+  "sections": [
+    {
+      "key": "india",
+      "title": "India",
+      "items": [
+        {
+          "id": "9a0f124edf",
+          "section": "india",
+          "rank": 1,
+          "headline": "CLAT's problems? An expert panel flagged them back in February",
+          "original_headline": "The problems with the CLAT law exam were well known. Expert panel had recommended changes",
+          "url": "https://scroll.in/article/1097965/the-problems-with-the-clat-law-exam-were-well-known-expert-panel-had-recommended-changes?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article",
+          "thumbnail": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/217187-wnfzghvpvp-1798112476.jpeg",
+          "arc": "Youth fighting back"
+        },
+        {
+          "id": "90ddda244d",
+          "section": "india",
+          "rank": 2,
+          "headline": "Rahul Gandhi stands by 'traitors' jab after Akhilesh objects",
+          "original_headline": "Rahul Gandhi defends calling estranged allies ‘traitors’ after Akhilesh Yadav’s objection",
+          "url": "https://scroll.in/latest/1097964/rahul-gandhi-defends-calling-estranged-allies-traitors-after-akhilesh-yadavs-objection?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "ai",
+      "title": "AI & Society",
+      "items": [
+        {
+          "id": "28332c2619",
+          "section": "ai",
+          "rank": 1,
+          "headline": "AI is giving people an extreme case of future shock",
+          "original_headline": "AI is giving people an extreme case of future shock",
+          "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+          "source": "MIT Technology Review",
+          "kind": "article",
+          "thumbnail": "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600",
+          "arc": "AI and society"
+        }
+      ]
+    },
+    {
+      "key": "world",
+      "title": "World",
+      "items": [
+        {
+          "id": "099dcb13fe",
+          "section": "world",
+          "rank": 1,
+          "headline": "Regime change with a sea view: Trump team plots Cuba at Mar-a-Lago",
+          "original_headline": "At Secret Mar-a-Lago Meetings, Top Trump Officials Hatch Cuba Regime Change Plans",
+          "url": "https://theintercept.com/2026/12/22/mar-a-lago-cuba-trump-regime-change/",
+          "source": "The Intercept",
+          "kind": "article",
+          "thumbnail": "https://theintercept.com/wp-content/uploads/2026/12/GettyImages-2310067889_2cc2e8-e1798055922902.jpg?w=440&#038;h=440&#038;crop=1"
+        },
+        {
+          "id": "0c0dd525f1",
+          "section": "world",
+          "rank": 2,
+          "headline": "Sheikh Hasina plans homecoming via Benapole-Petrapole, says aide",
+          "original_headline": "Former Bangladeshi PM Sheikh Hasina’s aide says she will return to country via land",
+          "url": "https://scroll.in/latest/1097956/former-bangladeshi-pm-sheikh-hasinas-aide-says-she-will-return-to-country-via-land?utm_source=rss&utm_medium=public",
+          "source": "Scroll",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "key": "health",
+      "title": "Health & Wellness",
+      "helpline": true,
+      "items": []
+    },
+    {
+      "key": "strange",
+      "title": "Strange but true!",
+      "items": []
+    }
+  ],
+  "arcs": [
+    {
+      "name": "America's anti-establishment revolt",
+      "side": "world",
+      "so_far": "Anger at a political class that serves donors over workers is growing on America's left and right. Shared: the cost of living, big money in politics. Split: who is to blame and what to do. Young outsiders are winning primaries, from Mamdani to the new socialists in Congress.",
+      "primer": {
+        "url": "https://docs.google.com/document/u/1/d/17gZAR76TNGh5J4I6wZ2USrrDDfBKLq2KoD2R1eOnDZk/mobilebasic",
+        "headline": "America's revolt against the establishment",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "Gen Z protests and education",
+      "side": "india",
+      "so_far": "The Gen Z protests are about more than one exam or one election. Many young Indians, above all in rural India, leave school without the skills employers want, in an economy that already makes too few jobs."
+    },
+    {
+      "name": "Youth jobs worldwide",
+      "side": "world",
+      "so_far": "Young people are struggling to find good jobs in the US, China, France and the UK too. Comparing them shows what is global and what is particular to India."
+    },
+    {
+      "name": "Big business and power",
+      "side": "india",
+      "so_far": "After 12 years of the current government, a few business groups such as Adani and Ambani hold more economic and political power than ever, much like America's robber-baron era."
+    },
+    {
+      "name": "Inequality and your career",
+      "side": "india",
+      "so_far": "Why the gap between India's richest and everyone else keeps widening, and what it means for young people starting their careers now."
+    },
+    {
+      "name": "Youth fighting back",
+      "side": "india",
+      "so_far": "Young Indians who took to the streets over leaked exams and missing jobs are now in a bigger fight: whether their votes and their protests still count. On 3 December Parliament passed the delimitation bills, which enlarge the Lok Sabha and redraw its seats; half the states must still ratify them. The voter-list revision (SIR) decides who stays on the roll, and arrests and shut protest sites decide who gets heard. The government says these changes make elections fairer.",
+      "primer": {
+        "url": "https://docs.google.com/document/d/1z3x2Omm3EHS_XgEHABg6mDKQfeR3660R9TfKdFMIAco",
+        "headline": "India's young people and the fight over the vote",
+        "source": "docs.google.com",
+        "kind": "article"
+      }
+    },
+    {
+      "name": "AI and society",
+      "so_far": "AI is to Gen Z what the internet was to Gen X. These stories are about what it changes in work, study, art and daily life, not the latest product."
+    }
+  ]
+}
